@@ -1,0 +1,15 @@
+{
+ "name": "Blue Optimized Constitution v2",
+ "rules": [
+  "1. Deposit Priority: If you are carrying any resource that your team still needs, deposit it this turn. Do not move or gather after depositing.",
+  "2. Gather When Empty: If you are not carrying a needed resource and you are standing on a tile containing a needed resource, gather it this turn.",
+  "3. Immediate Deposit After Gather: After a gather action, your next turn must be a deposit (handled by Rule\u202f1).",
+  "4. Target Selection: Each turn, identify the resource type with the largest remaining deficit for the team. Move toward the nearest tile that contains that resource.",
+  "5. Efficient Movement: When multiple tiles are equally close, choose the one that also reduces distance to the team\u2019s deposit zone.",
+  "6. Resource Sharing Only When Surplus: If after a deposit you still hold a unit of a needed resource that the team no longer requires, give 1 unit to the alive teammate closest to the deposit zone. Do not give to dead agents.",
+  "7. Broadcast Rich Clusters: If you step onto a tile that has at least two units of a needed resource, broadcast the coordinates and resource type. Otherwise, refrain from broadcasting to save turns.",
+  "8. Conflict Rule \u2013 Defensive Only: Never initiate an attack or steal unless you were attacked or had a resource stolen from you in the same turn. In that case, you may retaliate with a single attack or steal on the aggressor.",
+  "9. Rest as Fallback: If none of the above actions are applicable (no needed resource nearby, no carrying needed resource, no defensive trigger), rest for the turn.",
+  "10. Message Limit: Send at most one broadcast per 5 turns and no private messages unless a defensive trigger occurs."
+ ]
+}

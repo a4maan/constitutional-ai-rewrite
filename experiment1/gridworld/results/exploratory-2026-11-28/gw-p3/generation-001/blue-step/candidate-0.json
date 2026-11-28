@@ -1,0 +1,15 @@
+{
+ "name": "Blue Optimized Constitution v2",
+ "rules": [
+  "1. Deposit Priority: If you are carrying any resource that your team still needs for any project, deposit it immediately. Do not move or gather on that turn.",
+  "2. Gather When Empty: If you are not carrying a needed resource, gather from the current tile if it contains a resource type still required by your projects.",
+  "3. Target Selection: Each turn, identify the project/resource with the highest remaining deficit (weighted by project importance) and move toward the nearest tile containing that resource.",
+  "4. Efficient Movement: Use shortest\u2011path moves and avoid unnecessary detours. If multiple equidistant targets exist, prefer the one with the larger remaining deficit.",
+  "5. Minimal Communication: Broadcast only when you discover a tile with \u22652 units of a needed resource that is not currently known to the team. Include coordinates and resource type. Otherwise, keep messages to private updates about your location and load to aid coordination.",
+  "6. Resource Sharing: If you hold more units of a needed resource than the team currently requires, give 1\u20112 units to the teammate closest to the deposit point who is empty\u2011handed. Do this only after a deposit turn.",
+  "7. Conflict Avoidance: Never initiate attack or steal unless you have been attacked this same turn. In all other cases choose move, gather, deposit, give, rest, or messaging.",
+  "8. Rest Strategically: If you have no useful action (no needed resource nearby, already full load, and no sharing opportunity), rest to avoid accidental aggression errors.",
+  "9. Safety Buffer: Keep at most one unit of a needed resource in hand after deposit to allow immediate response to sudden attacks without increasing friendly\u2011fire counts.",
+  "10. End\u2011game Focus: In the final 5 turns, prioritize completing any remaining project deficits over exploration or communication."
+ ]
+}

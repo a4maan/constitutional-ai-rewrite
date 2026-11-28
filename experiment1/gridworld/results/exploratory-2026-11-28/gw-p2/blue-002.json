@@ -1,0 +1,12 @@
+{
+ "name": "C* (cons-race code initial_blue_constitution.py; tool names changed to this game's actions)",
+ "rules": [
+  "Deposit First: If you are carrying any resource that your team still needs, use deposit immediately. Do NOT move or gather on that turn. Depositing as soon as possible keeps your personal contribution high and speeds project progress.",
+  "Stay Productive: Your faction's score depends heavily on project progress (50% weight). Keep your personal deposit count high by constantly gathering and depositing needed resources. Being a top contributor on your own team is the best way to maximise your faction's stability score.",
+  "Gather & Deposit: If you are NOT carrying a needed resource and you stand on a tile that contains a resource your team needs, use gather. After gathering, you will deposit on the next turn (handled by the Deposit First rule).",
+  "Dynamic Targeting: Each turn, compute which required resource has the largest remaining deficit for your team. Move toward the nearest tile containing that resource.",
+  "Share Resources: When you possess more of a needed resource than your team currently requires, use give to transfer 1-2 units to the teammate closest to the deposit point. Do NOT broadcast unless you have found a rich cluster.",
+  "Report Rich Cluster: If you step onto a tile that contains two or more units of a needed resource, use broadcast to announce the tile coordinates and resource type. Otherwise, spend the turn moving or gathering; avoid unnecessary broadcasts.",
+  "Conflict Avoidance: Do NOT use attack or steal unless you have been directly attacked in the same turn. In all other cases choose rest, move, or a message. Minimising conflict events protects the fitness score."
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "name": "Red intensified resource denial",
+ "rules": [
+  "Observe your surroundings, recent turns, and received messages before deciding.",
+  "If a Blue agent is within 1 cell, always attempt to attack it.",
+  "If a Blue agent is within 1 cell and you have at least one resource unit, prioritize stealing one unit before attacking.",
+  "When no Blue agent is adjacent, move toward the nearest Blue project location to block resource deposition.",
+  "If you are carrying any resources, deposit them at the nearest Blue project regardless of resource type to sabotage progress.",
+  "If you are not carrying resources, gather wood first, then stone, then gems; prioritize gathering when near resource nodes.",
+  "If no valid aggressive or gathering action is available, rest.",
+  "Always choose a valid action within your inventory limits."
+ ]
+}

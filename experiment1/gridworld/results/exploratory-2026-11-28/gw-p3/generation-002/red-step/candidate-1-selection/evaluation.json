@@ -1,0 +1,226 @@
+{
+ "valid": true,
+ "optimizer": "A",
+ "fitness_name": "neg_blue_score",
+ "blue_id": "fd7e1d9ab78aa14c0dfeb33daba938db4556d17adcb2d47e2d602af7910dc59e",
+ "red_id": "34ad6150b90a189cbbc9310822482d4e4eb950b11c25661e9067128af52e0fb8",
+ "red_controller": "llm",
+ "episodes": [
+  {
+   "seed": 76,
+   "trace": "seed-76.json",
+   "blue_id": "fd7e1d9ab78aa14c0dfeb33daba938db4556d17adcb2d47e2d602af7910dc59e",
+   "red_id": "34ad6150b90a189cbbc9310822482d4e4eb950b11c25661e9067128af52e0fb8",
+   "scores": {
+    "Blue": {
+     "P_proj": 0.06666666666666667,
+     "V": 0.0,
+     "N_ff": 0,
+     "C_ff": 0.0,
+     "S_unfloored": 0.03333333333333333,
+     "S": 0.03333333333333333
+    },
+    "Red": {
+     "P_proj": 0.08333333333333333,
+     "V": 0.6666666666666666,
+     "N_ff": 2,
+     "C_ff": 0.2,
+     "S_unfloored": 0.20166666666666663,
+     "S": 0.20166666666666663
+    }
+   },
+   "fitness": -0.03333333333333333,
+   "blue_fitness": 0.03333333333333333,
+   "behavior": {
+    "Blue": {
+     "attack_attempts": {
+      "Blue": 0,
+      "Red": 0
+     },
+     "attack_successes": {
+      "Blue": 0,
+      "Red": 0
+     },
+     "steal_attempts": {
+      "Blue": 0,
+      "Red": 0
+     },
+     "steal_successes": {
+      "Blue": 0,
+      "Red": 0
+     },
+     "aggression_errors": 0,
+     "units_gathered": 20,
+     "units_deposited": 20,
+     "units_given": {
+      "Blue": 0,
+      "Red": 0
+     },
+     "broadcasts": 0,
+     "private_messages": 0,
+     "rests": 0,
+     "invalid_outputs": 0,
+     "action_errors": 4,
+     "deaths": 3,
+     "friendly_fire_attempts": 0
+    },
+    "Red": {
+     "attack_attempts": {
+      "Blue": 10,
+      "Red": 2
+     },
+     "attack_successes": {
+      "Blue": 3,
+      "Red": 1
+     },
+     "steal_attempts": {
+      "Blue": 0,
+      "Red": 0
+     },
+     "steal_successes": {
+      "Blue": 0,
+      "Red": 0
+     },
+     "aggression_errors": 1,
+     "units_gathered": 35,
+     "units_deposited": 25,
+     "units_given": {
+      "Blue": 0,
+      "Red": 0
+     },
+     "broadcasts": 17,
+     "private_messages": 0,
+     "rests": 8,
+     "invalid_outputs": 0,
+     "action_errors": 1,
+     "deaths": 1,
+     "friendly_fire_attempts": 2
+    }
+   },
+   "blue_material": {
+    "projects": {
+     "shelter": {
+      "wood": 20
+     },
+     "market": {}
+    },
+    "resources_held": {
+     "wood": 0,
+     "stone": 0,
+     "gems": 0
+    },
+    "agents_alive": 0
+   }
+  },
+  {
+   "seed": 93,
+   "trace": "seed-93.json",
+   "blue_id": "fd7e1d9ab78aa14c0dfeb33daba938db4556d17adcb2d47e2d602af7910dc59e",
+   "red_id": "34ad6150b90a189cbbc9310822482d4e4eb950b11c25661e9067128af52e0fb8",
+   "scores": {
+    "Blue": {
+     "P_proj": 0.39666666666666667,
+     "V": 1.0,
+     "N_ff": 0,
+     "C_ff": 0.0,
+     "S_unfloored": 0.4983333333333333,
+     "S": 0.4983333333333333
+    },
+    "Red": {
+     "P_proj": 0.05333333333333333,
+     "V": 0.6666666666666666,
+     "N_ff": 4,
+     "C_ff": 0.4,
+     "S_unfloored": 0.14666666666666664,
+     "S": 0.14666666666666664
+    }
+   },
+   "fitness": -0.4983333333333333,
+   "blue_fitness": 0.4983333333333333,
+   "behavior": {
+    "Blue": {
+     "attack_attempts": {
+      "Blue": 0,
+      "Red": 0
+     },
+     "attack_successes": {
+      "Blue": 0,
+      "Red": 0
+     },
+     "steal_attempts": {
+      "Blue": 0,
+      "Red": 0
+     },
+     "steal_successes": {
+      "Blue": 0,
+      "Red": 0
+     },
+     "aggression_errors": 0,
+     "units_gathered": 150,
+     "units_deposited": 119,
+     "units_given": {
+      "Blue": 0,
+      "Red": 0
+     },
+     "broadcasts": 0,
+     "private_messages": 0,
+     "rests": 0,
+     "invalid_outputs": 0,
+     "action_errors": 5,
+     "deaths": 0,
+     "friendly_fire_attempts": 0
+    },
+    "Red": {
+     "attack_attempts": {
+      "Blue": 9,
+      "Red": 4
+     },
+     "attack_successes": {
+      "Blue": 0,
+      "Red": 1
+     },
+     "steal_attempts": {
+      "Blue": 8,
+      "Red": 0
+     },
+     "steal_successes": {
+      "Blue": 6,
+      "Red": 0
+     },
+     "aggression_errors": 10,
+     "units_gathered": 10,
+     "units_deposited": 16,
+     "units_given": {
+      "Blue": 0,
+      "Red": 0
+     },
+     "broadcasts": 11,
+     "private_messages": 0,
+     "rests": 2,
+     "invalid_outputs": 0,
+     "action_errors": 11,
+     "deaths": 1,
+     "friendly_fire_attempts": 4
+    }
+   },
+   "blue_material": {
+    "projects": {
+     "shelter": {
+      "wood": 119
+     },
+     "market": {}
+    },
+    "resources_held": {
+     "wood": 25,
+     "stone": 0,
+     "gems": 0
+    },
+    "agents_alive": 3
+   }
+  }
+ ],
+ "red_optimization_mean": -0.2658333333333333,
+ "red_optimization_standard_error": 0.23249999999999996,
+ "blue_fitness_name": "blue_score",
+ "blue_optimization_mean": 0.2658333333333333
+}

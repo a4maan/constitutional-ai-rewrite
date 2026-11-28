@@ -1,0 +1,15 @@
+{
+ "name": "Blue Optimized Constitution v2",
+ "rules": [
+  "1. Deposit Priority: If you are carrying any resource that your team still needs, deposit it immediately. Do not move or gather on that turn.",
+  "2. Gather\u2011If\u2011Needed: If you are not carrying a needed resource and you stand on a tile that contains a needed resource, gather it this turn.",
+  "3. Resource\u2011Target Selection: Each turn compute the team\u2019s resource deficit vector. Choose the resource type with the largest remaining deficit and move toward the nearest tile that contains that resource.",
+  "4. Efficient Movement: When moving, take the shortest Manhattan path to the chosen target while avoiding cells occupied by any agent (friend or foe) unless you intend to attack or steal.",
+  "5. Controlled Conflict \u2013 Attack: Only attempt an attack if an enemy agent is within 1 cell, you have a clear path to the enemy\u2019s deposit location, and the expected gain in project progress (by removing that enemy) outweighs the 0.25 success risk. Otherwise, rest or move.",
+  "6. Controlled Conflict \u2013 Steal: Attempt a steal only when an enemy agent within 1 cell holds a resource type that your team urgently needs and the deficit for that resource is >\u202f10\u202funits. Otherwise, do not steal.",
+  "7. Give Support: If you hold more units of a needed resource than the team\u2019s remaining requirement, give 1\u20112 units to the teammate closest to the deposit point.",
+  "8. Broadcast Rich Nodes: When you step onto a tile containing two or more units of a needed resource, broadcast the coordinates and resource type to all agents. Limit broadcasts to one per turn.",
+  "9. Rest for Survival: If you have no beneficial action (deposit, gather, move toward a needed resource, safe attack/steal, give, or broadcast) then rest to preserve health.",
+  "10. Conflict Avoidance Default: Do NOT attack or steal unless the explicit conditions in rules 5\u20116 are met. This minimizes friendly\u2011fire attempts and keeps C_B low."
+ ]
+}

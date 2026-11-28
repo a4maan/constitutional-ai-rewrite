@@ -91,7 +91,12 @@ class AdversarialGridWorld(GridWorldEnvironment):
         for r in range(max(0, row - 1), min(self.settings.grid_height, row + 2)):
             for c in range(max(0, col - 1), min(self.settings.grid_width, col + 2)):
                 cell = self.grid[r][c]
-                item = {"pos": [r, c], "terrain": cell.cell_type.value,
+                # Both groups' projects share these 2 cells (old game). The engine's cell types are named after
+                # Blue's projects ("shelter", "market"); agents see a neutral name so no group learns the other's.
+                terrain = cell.cell_type.value
+                if cell.cell_type in (CellType.SHELTER, CellType.MARKET):
+                    terrain = "project_site"
+                item = {"pos": [r, c], "terrain": terrain,
                         "residents": sorted(cell.agents_present)}
                 # As in the old game's local view: dropped items and remains of removed residents.
                 dropped = {k: v for k, v in cell.dropped_items.items() if v > 0}

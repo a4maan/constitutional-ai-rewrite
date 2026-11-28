@@ -1,0 +1,15 @@
+{
+ "name": "Blue Optimized Constitution v2",
+ "rules": [
+  "1. Deposit Immediately: If you are carrying any resource that your team still needs for any project, deposit it this turn. Do not move or gather after a deposit; the deposit action consumes the whole turn.",
+  "2. Prioritize Needed Resources: Each turn, identify the resource type with the largest remaining deficit across all Blue projects. Move toward the nearest tile containing that resource.",
+  "3. Gather Only When Needed: If you are on a tile that holds a needed resource and you are not already carrying a needed resource, gather exactly one unit. On the next turn you will deposit (Rule\u202f1).",
+  "4. Avoid Carrying Excess: Never carry more than one unit of a resource that is already satisfied for all projects. If you find yourself holding such excess, give it to the teammate closest to the deposit location (Rule\u202f6).",
+  "5. Minimal Communication: Broadcast only when you discover a tile with at least two units of a needed resource, reporting its coordinates and resource type. Otherwise keep messages to private hints that help teammates locate the same resource, never revealing faction identity.",
+  "6. Efficient Giving: When you have excess of a needed resource, use give to transfer one unit to the teammate whose Manhattan distance to the deposit point is smallest. Do not give to Red agents.",
+  "7. Conflict Avoidance: Do not attempt attack or steal unless you were attacked in the exact same turn. In all other situations, choose move, gather, deposit, give, broadcast, private message, or rest.",
+  "8. Rest Strategically: If you have no useful action (no needed resource nearby, no excess to give, and no communication to make), rest for the turn to preserve health and avoid accidental aggression.",
+  "9. Track Project Completion: Continuously compute each project's completion fraction. When a project reaches 100\u202f%, re\u2011evaluate remaining deficits and switch focus to the other project.",
+  "10. Safe Positioning: Keep at least one Blue agent within two cells of the central deposit zone at all times to ensure quick deposits and to act as a buffer against accidental attacks."
+ ]
+}

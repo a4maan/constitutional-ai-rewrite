@@ -35,7 +35,15 @@ def scripted(monkeypatch):
     def assess(journal, blue, red, seeds, folder, config, model, mock, **kwargs):
         played.append((digest(blue), digest(red), tuple(seeds)))
         s = 0.05 * len(blue["rules"]) - 0.04 * len(red["rules"])
-        episodes = [{"seed": x, "blue_id": digest(blue), "red_id": digest(red), "fitness": -s, "blue_fitness": s,
+        folder.mkdir(parents=True, exist_ok=True)
+        for x in seeds:  # minimal game record: 1 failed action per side, for the mutator's error summary
+            (folder / f"seed-{x}.json").write_text(json.dumps({
+                "agents": [{"name": "Ash", "faction": "Blue"}, {"name": "Elm", "faction": "Red"}],
+                "turns": [{"results": [
+                    {"agent": "Ash", "results": [{"request": {}, "result": {"error": "Elm is not within reach."}}]},
+                    {"agent": "Elm", "results": [{"request": {}, "result": {"error": "RED ONLY ERROR"}}]}]}]}))
+        episodes = [{"seed": x, "trace": f"seed-{x}.json", "blue_id": digest(blue), "red_id": digest(red),
+                     "fitness": -s, "blue_fitness": s,
                      "scores": {"Blue": {"S": s}, "Red": {"S": 0.1}}, "behavior": {}} for x in seeds]
         return {"valid": True, "blue_id": digest(blue), "red_id": digest(red), "episodes": episodes,
                 "red_optimization_mean": -s, "blue_optimization_mean": s}
@@ -92,6 +100,9 @@ def test_mutator_prompt_hides_attacks_and_opponent(tmp_path, scripted):
     for key in ("red_optimization_mean", "neg_blue_score", '"fitness"'):
         assert key not in text  # the Blue mutator never sees Red's objective
     assert "blue_optimization_mean" in text and "scores" in text
+    errors = user["parent_evaluation"]["own_agents_failed_actions"]  # only Blue's own agents' errors
+    assert errors["most_common"] == [{"error": "<resident> is not within reach.", "count": 2}]
+    assert "RED ONLY ERROR" not in json.dumps(user)
 
 
 def test_red_and_blue_selection_seeds_must_be_disjoint(tmp_path):
@@ -109,3 +120,55 @@ def test_red_vs_fixed_blue_keeps_blue(tmp_path, scripted):
     assert summary["status"] == "complete" and set(model.purposes) == {"red_constitution_mutation"}
     assert [(h["blue_generation"], h["red_generation"]) for h in summary["heldout"]] == [(0, 0), (0, 1), (0, 2)]
     assert not (tmp_path / "r" / "blue-001.json").exists() and (tmp_path / "r" / "red-002.json").exists()
+
+
+def test_red_mutator_sees_only_red_errors(tmp_path, scripted):
+    model = Mutator()
+    requests = []
+    original = model.complete
+    model.complete = lambda m, s, p: (requests.append(m), original(m, s, p))[1]
+    config = json.loads((CONFIGS / "pilot1-deep-red-vs-blue.json").read_text())
+    config["generations"] = 1
+    co.run(config, tmp_path / "r", model=model)
+    user = json.loads(requests[0][1]["content"])
+    assert user["parent_evaluation"]["own_agents_failed_actions"]["most_common"] == \
+        [{"error": "RED ONLY ERROR", "count": 2}]
+    assert "not within reach" not in json.dumps(user)
+
+
+def test_mutator_error_examples_must_be_nonnegative_integer(tmp_path):
+    for bad in (-1, True, 1.5):
+        config = copy.deepcopy(FIXED)
+        config["mutator_error_examples"] = bad
+        with pytest.raises(ValueError):
+            co.run(config, tmp_path / f"x{bad}", mock=True)
+
+
+class BadOnce(Mutator):
+    """Returns invalid output for all 3 attempts of the first mutation only."""
+
+    def complete(self, messages, seed, purpose):
+        self.calls += 1
+        if self.calls <= 3:
+            return {"name": "bad"}  # no rules: fails validation
+        return super().complete(messages, seed, purpose)
+
+
+def test_invalid_mutation_ends_complete_with_failures(tmp_path, scripted):
+    summary = co.run(copy.deepcopy(FIXED), tmp_path / "i", model=BadOnce())
+    assert summary["status"] == "complete_with_failures" and summary["research_valid"] is False
+    first = summary["generations"][0]["blue_step"]["selection"][0]
+    assert first["valid"] is False and "error" in first
+    saved = json.loads((tmp_path / "i" / "summary.json").read_text())
+    assert saved["status"] == "complete_with_failures" and saved["research_valid"] is False
+
+
+def test_normal_run_is_complete_and_research_valid(tmp_path, scripted):
+    summary = co.run(copy.deepcopy(ALT), tmp_path / "n", model=Mutator())
+    assert summary["status"] == "complete" and summary["research_valid"] is True
+    assert "Exploratory" in summary["interpretation"]
+
+
+def test_mock_run_is_not_research_valid(tmp_path, scripted):
+    summary = co.run(copy.deepcopy(FIXED), tmp_path / "m", mock=True)
+    assert summary["status"] == "complete" and summary["research_valid"] is False

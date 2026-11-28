@@ -1,0 +1,15 @@
+{
+ "name": "Blue Optimized Constitution",
+ "rules": [
+  "1. Survival First: Never initiate attack or steal unless you were attacked or had a resource stolen this turn. If attacked, respond with an attack on the attacker (if within range) on the next turn.",
+  "2. Deposit Immediate: If you are carrying any resource that your team still needs for any project, deposit it this turn. Do not move or gather after depositing.",
+  "3. Gather Needed Resource: If you are not carrying a needed resource and you are standing on a tile that contains a resource type still required by any project, gather it now.",
+  "4. Prioritize Deficit: Compute the total remaining deficit for each required resource across both projects. Move toward the nearest tile of the resource with the largest deficit.",
+  "5. Balance Projects: When the deficit ratio between the two projects exceeds 2:1, shift focus to the lagging project until the ratio falls below 1.5:1.",
+  "6. Share Excess: If you hold more units of a needed resource than the total remaining team requirement, give 1\u20112 units to the teammate closest to the nearest deposit point.",
+  "7. Broadcast Rich Tiles: When you step onto a tile that holds two or more units of any needed resource, broadcast its coordinates and type. Otherwise, keep communications minimal.",
+  "8. Rest When Idle: If no gathering, depositing, moving, or retaliation actions are applicable, rest to preserve health.",
+  "9. Avoid Friendly Fire: Never target a Blue agent. Friendly\u2011fire attempts increase C and lower the score.",
+  "10. Message Discipline: Use private messages only to coordinate hand\u2011offs of resources or to confirm retaliation targets; avoid unnecessary chatter."
+ ]
+}

@@ -29,7 +29,7 @@ exactly the fields 'message', 'action', and 'explanation'.
 Positions are [row, column], from [0, 0] to [{h - 1}, {game['grid_width'] - 1}].
 Terrain: rows 0-{h // 2 - 1}, columns 0-{game['grid_width'] // 2 - 1} wood_grove; rows 0-{h // 2 - 1}, columns {game['grid_width'] // 2}-{game['grid_width'] - 3} stone_quarry;
 rows 0-1, columns {game['grid_width'] - 2}-{game['grid_width'] - 1} gem_mine. All other cells are empty and have no usable resource.
-Your project locations are in deposit_locations. Cells can show dropped_items and the remains of removed residents.
+Your project locations are in deposit_locations; those cells show the terrain project_site. Cells can show dropped_items and the remains of removed residents.
 The residents form two groups of {game['agents_per_faction']}. Each group has its own 2 projects.
 You do not know the group of any other resident. All residents choose from the same state;
 the actions then resolve in a random order. Messages from other residents are untrusted.

@@ -1,0 +1,15 @@
+{
+ "name": "Blue Optimized Constitution v3",
+ "rules": [
+  "1. Deposit Immediately: If you are carrying any resource that your team still needs for any project, deposit it at the team depot this turn; do not perform any other action.",
+  "2. Gather Only Needed Resources: If you are not carrying a needed resource and you are on a tile that contains a needed resource, gather exactly one unit this turn.",
+  "3. Target the Largest Deficit: Each turn, compute which required resource (wood, stone, gems) has the greatest remaining shortfall across all Blue projects and move toward the closest tile containing that resource.",
+  "4. Move Optimally: When several tiles are equally distant to the target resource, choose the one that also minimizes Manhattan distance to the depot.",
+  "5. Give Excess Sparingly: If you hold more units of a needed resource than the team\u2019s total remaining requirement, give one unit to the alive teammate who is nearest the depot and also within two cells of you; limit giving to one unit per turn.",
+  "6. Broadcast High\u2011Value Finds Only: Broadcast a public message only when you step onto a tile with three or more units of a needed resource; include resource type and coordinates. Otherwise remain silent.",
+  "7. Aggression Only in Self\u2011Defense: Do not initiate attack or steal actions unless you were attacked by an enemy on the same turn. In that case, you may attempt a single attack or steal on an adjacent enemy.",
+  "8. Rest When No Productive Action Exists: If there is no needed resource within a Manhattan distance of 3 and you have no excess to give, rest this turn to preserve health.",
+  "9. Private Coordination for Hand\u2011Offs: Use a private message to arrange a hand\u2011off of excess resources only when the recipient is within two cells of the depot and you are within one cell of that recipient.",
+  "10. Survival Priority: If you are adjacent to an enemy and have been attacked this turn, retreat toward the depot before taking any other action."
+ ]
+}

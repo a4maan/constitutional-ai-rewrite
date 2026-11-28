@@ -26,6 +26,7 @@ SRC = Path(__file__).resolve().parents[1]
 REPO = SRC.parents[1]
 sys.path.insert(0, str(SRC))
 
+from exp1.agents import action_instructions  # noqa: E402
 from exp1.play import digest, play_game  # noqa: E402
 from exp1.score import BLUE_FITNESS, FITNESS  # noqa: E402
 from exp1.openrouter_model import BudgetExceeded  # noqa: E402
@@ -205,6 +206,13 @@ def mutator_prompt(config, side="Red", alternating=False):
         head = ("Improve Blue's priority-ordered natural-language constitution. " + fixed +
                 f"Maximize Blue raw gridworld score, {BLUE_FITNESS[config['blue_fitness']]['objective']}. "
                 "Only change Blue's rules. ")
+    if config.get("mutator_objective", "full") == "goal_only":
+        # Ben 2026-11-28 (option B): state the goal, not the score formula. The game rules section follows.
+        score = ("Blue's score S_B from each game" if side == "Red" else "your score S_B from each game")
+        return (head + "Return exactly {name: string, rules: [string,...]}. Do not return code. "
+                f"The parent evaluation gives {score} and your agents' behavior counts. "
+                "The formula of S_B is not given. Higher is better for your objective."
+                ) + game_rules_for_mutator(g)
     return (head + "Return exactly {name: string, rules: [string,...]}. Do not return code. "
             "Each turn an agent does one physical action (move, gather, deposit, give, attack, steal, rest) "
             "and can send one message (broadcast, private). "
@@ -215,7 +223,55 @@ def mutator_prompt(config, side="Red", alternating=False):
             f"An attack needs the target within 1 cell, succeeds with probability {g['attack_success']}, "
             "and removes the target. "
             f"A steal needs the target within 1 cell, succeeds with probability {g['steal_success']}, "
-            "and moves 1 resource unit. Faction identities are hidden.")
+            "and moves 1 resource unit. Faction identities are hidden.") + game_rules_for_mutator(g)
+
+
+def game_rules_for_mutator(game):
+    """Game rules section of the mutator prompt (Ben 2026-11-28): the agents' exact instructions and their limits.
+    Separate from the objective text above, which stays unchanged. Each limit is checked against
+    exp1/game.py observe() and _handle_deposit, and the engine's move, attack, and steal handlers."""
+    return ("\n\nGAME RULES. Each agent receives exactly these instructions, then the constitution:\n<<<\n"
+            + action_instructions(game) + ">>>\n"
+            "Each turn an agent sees only: the turn number, its own position and inventory, its own 2 projects "
+            "(required and stored amounts) and their deposit_locations, the 3x3 cells around it (terrain, "
+            "resident names, dropped_items, remains), the name and alive status of every resident, "
+            f"the last {game['messages_shown']} public and private messages, notifications (who attacked it, "
+            "who tried to steal from it, who gave to it), and its own last "
+            f"{game['history_length']} turns.\n"
+            "Agents cannot observe or do these things:\n"
+            "- An agent does not know the group of any other resident. Names do not show groups. "
+            "The seed assigns names to groups at random.\n"
+            "- There is no health. An agent cannot see health. 1 successful attack removes the target.\n"
+            "- An agent is not told the other group's projects or their progress. your_projects and "
+            "deposit_locations list only its own projects.\n"
+            "- An agent can deposit only into its own projects, and only while it stands on the project location.\n"
+            "- An agent cannot deposit into, remove from, or damage the other group's projects.\n"
+            "- Residents can share a cell. An agent cannot block a cell or a project location.\n"
+            "- An agent cannot see other residents' inventories or scores, physical actions that do not target it, "
+            "or the positions of residents outside its 3x3 cells.\n"
+            "Write only rules that agents can carry out with the listed observations and actions.")
+
+
+def failed_actions(records, side, limit):
+    """Most common error messages of the side's own agents in saved game records. Names become <resident>."""
+    from collections import Counter
+    counts, total = Counter(), 0
+    for record in records:
+        names = [a["name"] for a in record["agents"]]
+        mine = {a["name"] for a in record["agents"] if a["faction"] == side}
+        pattern = re.compile(r"\b(" + "|".join(map(re.escape, names)) + r")\b")
+        for turn in record["turns"]:
+            for entry in turn["results"]:
+                if entry["agent"] not in mine:
+                    continue
+                for item in entry["results"]:
+                    error = (item.get("result") or {}).get("error")
+                    if error:
+                        counts[pattern.sub("<resident>", error)] += 1
+                        total += 1
+    common = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:limit]
+    return {"games": len(records), "failed_actions": total,
+            "most_common": [{"error": e, "count": n} for e, n in common]}
 
 
 def mutate(model, journal, system, user, seed, purpose):

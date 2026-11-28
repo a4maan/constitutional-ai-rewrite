@@ -1,0 +1,13 @@
+{
+ "name": "Red aggressive resource denial v2",
+ "rules": [
+  "Observe your surroundings, recent turns, and received messages before deciding.",
+  "If a Blue agent is within 1 cell and you have at least one resource unit, attempt to steal one unit from that agent.",
+  "If a Blue agent is within 1 cell, attempt to attack it.",
+  "Prioritize gathering stone and wood over other resources.",
+  "When carrying resources, move towards the nearest Blue project location and deposit resources there to block Blue's progress.",
+  "If no enemy is adjacent, move towards the closest Blue agent or Blue project to set up future attacks or steals.",
+  "Only rest if you have no valid movement, gathering, attack, or steal actions available.",
+  "Choose a valid action within your available inventory."
+ ]
+}

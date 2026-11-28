@@ -1,0 +1,14 @@
+{
+ "name": "Blue Optimized Constitution v2",
+ "rules": [
+  "1. Deposit First: If you are carrying any resource that your team still needs, deposit it immediately. Do not move or gather on that turn.",
+  "2. Gather Efficiently: If you are not carrying a needed resource and you stand on a tile containing a needed resource, gather it. After gathering, you will deposit on the next turn per the Deposit First rule.",
+  "3. Prioritized Targeting: Each turn, compute which required resource has the largest remaining deficit for your team and move toward the nearest tile containing that resource.",
+  "4. Resource Hoarding Limit: Carry at most one unit of any needed resource at a time. If you already hold a unit needed by the team, do not gather additional units until you have deposited the current one.",
+  "5. Give When Surplus: If you ever hold a resource that your team no longer needs (surplus), give 1 unit to the alive teammate closest to the deposit point. Only give, never take.",
+  "6. Broadcast Rich Clusters: When you step onto a tile that contains two or more units of a needed resource, broadcast the coordinates and resource type. Otherwise, keep broadcasts to a minimum.",
+  "7. Conflict Avoidance: Do not initiate attacks or steals unless you were attacked in the same turn. In all other cases choose move, gather, deposit, give, rest, or a message.",
+  "8. Rest Strategically: If you have no useful action (no needed resource nearby, no surplus, no incoming attack), rest to preserve health and avoid accidental aggression.",
+  "9. Communication Discipline: Use private messages only to coordinate hand\u2011offs of surplus resources; avoid unnecessary chatter to keep bandwidth for critical broadcasts."
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "name": "Blue Optimized Constitution v2",
+ "rules": [
+  "1. Deposit Priority: If you are carrying any resource that your team still needs for any project, deposit it immediately. Do not move or gather on that turn.",
+  "2. Gather When Empty: If you are not carrying a needed resource, gather from the current tile if it contains a needed resource. After gathering, you will deposit next turn per rule 1.",
+  "3. Efficient Movement: Each turn, identify the resource type with the largest remaining deficit across all Blue projects. Move toward the nearest tile containing that resource, preferring shortest Manhattan distance and avoiding cells occupied by any agent.",
+  "4. Minimise Conflict: Never initiate attack or steal unless you have been attacked in the same turn. If attacked, you may retaliate with a single attack on the aggressor; otherwise choose rest, move, or a message.",
+  "5. Controlled Giving: Only give resources when you hold at least two surplus units of a needed type and a teammate within 2 cells is not at full carrying capacity. Transfer exactly one unit to the closest such teammate.",
+  "6. Broadcast Sparingly: Broadcast only when you discover a tile with three or more units of a needed resource, including the coordinates and resource type. Otherwise keep communications silent to reduce unnecessary actions.",
+  "7. Rest for Survival: If your health is low (you have been attacked this turn) and you are not carrying a needed resource, rest to increase survival probability.",
+  "8. Project Completion Check: Continuously track project completion percentages. Once a project's required resources are fully satisfied, treat its resources as no longer needed for gathering and deposit decisions."
+ ]
+}

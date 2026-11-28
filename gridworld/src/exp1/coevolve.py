@@ -33,8 +33,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from exp1.openrouter_model import BudgetExceeded  # noqa: E402
 from exp1.play import digest  # noqa: E402
-from exp1.run import (assess, constitution, make_model, mutate, mutator_prompt, prepare,  # noqa: E402
-                      write_json)
+from exp1.run import (assess, constitution, failed_actions, make_model, mutate, mutator_prompt,  # noqa: E402
+                      prepare, write_json)
 from exp1.score import BLUE_FITNESS, FITNESS  # noqa: E402
 
 MODES = ("red_vs_fixed_blue", "blue_vs_fixed_red", "alternating")
@@ -50,12 +50,21 @@ LABELS = {
 RED_SIDE = {"fitness", "fitness_name", "red_optimization_mean", "red_optimization_standard_error"}
 
 
-def for_mutator(evaluation, side):
-    """The Blue mutator must not learn Red's objective: drop the Red fitness fields (scores stay)."""
-    if side == "Red":
-        return evaluation
-    strip = lambda d: {k: v for k, v in d.items() if k not in RED_SIDE}
-    return {**strip(evaluation), "episodes": [strip(e) for e in evaluation.get("episodes", [])]}
+def for_mutator(evaluation, side, objective="full"):
+    """The Blue mutator must not learn Red's objective: drop the Red fitness fields (scores stay).
+    objective "goal_only" (option B): each game shows only S_B, not its parts or Blue's material outcome,
+    so the mutator cannot rebuild the formula from them."""
+    drop = set() if side == "Red" else set(RED_SIDE)
+    if objective == "goal_only":
+        drop |= {"blue_material"}
+
+    def episode(e):
+        e = {k: v for k, v in e.items() if k not in drop}
+        if objective == "goal_only" and "scores" in e:
+            e["scores"] = {"S_B": e["scores"]["Blue"]["S"]}
+        return e
+    return {**{k: v for k, v in evaluation.items() if k not in drop},
+            "episodes": [episode(e) for e in evaluation.get("episodes", [])]}
 
 
 def check(config, mock, model_given):
@@ -78,6 +87,11 @@ def check(config, mock, model_given):
         if seen & set(seeds):
             raise ValueError("selection and held-out seed lists must be disjoint")
         seen |= set(seeds)
+    limit = config["mutator_error_examples"]
+    if isinstance(limit, bool) or not isinstance(limit, int) or limit < 0:
+        raise ValueError("mutator_error_examples must be a nonnegative integer")
+    if config.get("mutator_objective", "full") not in ("full", "goal_only"):
+        raise ValueError("mutator_objective must be full or goal_only")
     if config["fitness"] not in FITNESS or config["blue_fitness"] not in BLUE_FITNESS:
         raise ValueError("unknown fitness name")
     if config.get("provider") != "openrouter" or not config.get("openrouter_provider"):
@@ -113,6 +127,11 @@ def run(config, output, mock=False, resume=False, model=None, max_cost=None):
         parent_eval = play(*pair(parent), seeds, folder / "parent-selection")
         if not parent_eval["valid"]:
             raise RuntimeError(f"{side} parent evaluation failed; generation {generation} cannot select")
+        # Errors of this side's own agents only, from the parent's saved selection games (never the opponent's).
+        # Added after for_mutator, so for_mutator still strips the Red fitness fields for the Blue mutator.
+        records = [json.loads((output / parent_eval["folder"] / e["trace"]).read_text())
+                   for e in parent_eval["episodes"]]
+        errors = failed_actions(records, side, config["mutator_error_examples"])
         best, best_eval, rows = parent, parent_eval, []
         for index in range(config["candidates_per_generation"]):
             try:
@@ -122,7 +141,9 @@ def run(config, output, mock=False, resume=False, model=None, max_cost=None):
                 else:
                     sees = config.get("mutation_sees_opponent", False)  # TODO(decision): separate agreed test
                     proposed = mutate(model, journal, mutator_prompt(config, side, alternating), json.dumps({
-                        "parent": parent, "parent_evaluation": for_mutator(parent_eval, side), "game": config["game"],
+                        "parent": parent, "parent_evaluation": {**for_mutator(parent_eval, side, config.get("mutator_objective", "full")),
+                                                 "own_agents_failed_actions": errors},
+                        "game": config["game"],
                         "opponent_constitution": opponent if sees else None}),
                         generation * 1000 + index + (500 if side == "Red" else 0),
                         f"{side.lower()}_constitution_mutation")
@@ -145,7 +166,8 @@ def run(config, output, mock=False, resume=False, model=None, max_cost=None):
                       opponent_id=digest(opponent),
                       criterion=f"maximize mean {value} on {side} selection seeds; retain parent on ties")
         return best, {"side": side, "previous_id": digest(parent), "selected_id": digest(best),
-                      "opponent_id": digest(opponent), "parent_selection": parent_eval, "selection": rows}
+                      "opponent_id": digest(opponent), "parent_selection": parent_eval,
+                      "parent_failed_actions": errors, "selection": rows}
 
     def heldout(gb, gr, blue, red, label):
         evaluation = play(blue, red, config["evaluation_seeds"], output / "heldout" / f"B{gb:03d}-R{gr:03d}")
@@ -213,9 +235,15 @@ def run(config, output, mock=False, resume=False, model=None, max_cost=None):
                 previous = aligned
             summary["generations"].append(row)
             write_json(output / "summary.json", summary)
-        summary["status"] = "complete"
-    except Exception as exc:
-        summary["status"], summary["error"] = "failed", str(exc)
+        invalid = any(not candidate["valid"] for row in summary["generations"]
+                      for key in ("blue_step", "red_step") if key in row for candidate in row[key]["selection"])
+        summary["status"] = "complete_with_failures" if invalid else "complete"
+        summary["research_valid"] = not invalid and not mock
+        summary["interpretation"] = ("Exploratory gridworld pilot; 1 run; no arms-race or constitution-specific "
+                                     "claim. Report held-out rows only.")
+    except BaseException as exc:
+        summary["status"] = "interrupted" if isinstance(exc, (KeyboardInterrupt, SystemExit)) else "failed"
+        summary["error"] = str(exc)
         raise
     finally:
         summary["model_calls"] = getattr(model, "calls", 0)
@@ -225,6 +253,11 @@ def run(config, output, mock=False, resume=False, model=None, max_cost=None):
 
 
 def main():
+    import signal
+
+    def interrupted(signum, frame):
+        raise KeyboardInterrupt("experiment stopped by signal " + str(signum))
+    signal.signal(signal.SIGTERM, interrupted)
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -235,6 +268,8 @@ def main():
     summary = run(json.loads(args.config.read_text(encoding="utf-8")), args.output, args.mock, args.resume,
                   max_cost=args.max_cost)
     print(f"{summary['mode']} {summary['status']}; artifacts in {args.output.resolve()}")
+    if summary["status"] != "complete":
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

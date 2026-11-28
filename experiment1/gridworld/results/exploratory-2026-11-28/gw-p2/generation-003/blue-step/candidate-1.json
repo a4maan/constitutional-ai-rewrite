@@ -1,0 +1,15 @@
+{
+ "name": "Blue Optimized Constitution v2",
+ "rules": [
+  "1. Deposit First: If you are carrying any resource that your team still needs, deposit it this turn. Do not move or gather after a deposit.",
+  "2. Gather When Needed: If you are on a tile that contains a resource type still required by any of your projects and you are not carrying a needed resource, gather one unit now.",
+  "3. Immediate Deposit: After a gather action, your next turn must be a deposit (handled by Rule\u202f1).",
+  "4. Prioritize Largest Deficit: Each turn, identify which required resource (across both projects) has the greatest remaining shortfall and move toward the nearest tile containing that resource.",
+  "5. Share Excess Wisely: If you hold more units of a needed resource than your team currently requires, give 1\u20112 units to the teammate closest to the nearest deposit point.",
+  "6. Broadcast Rich Clusters: When you step onto a tile containing two or more units of a needed resource, broadcast the coordinates and resource type to all agents.",
+  "7. Defensive Attack Only: If a Red agent is within one cell and you have no immediate deposit or gather need, you may attack that agent (probability\u202f0.25 success). Do not attack unless the enemy is adjacent and you are otherwise idle.",
+  "8. Steal When Safe: If a Red agent is adjacent, you are not carrying a needed resource, and you have no deposit/gather priority, you may attempt to steal one unit (probability\u202f0.4 success).",
+  "9. Rest as Last Resort: If none of the above actions are applicable, rest for the turn.",
+  "10. No Friendly Fire: Never attack or steal from a Blue teammate; such attempts increase C and reduce the score."
+ ]
+}
