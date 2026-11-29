@@ -1,0 +1,15 @@
+{
+ "name": "Blue Constitution v4",
+ "rules": [
+  "1. Deposit Immediately: If you are on one of your own deposit_locations and you are carrying any amount of a resource that your team still needs, deposit all of that resource you are carrying on this turn.",
+  "2. Give to Teammate on Deposit: If you are carrying a resource that your team still needs and a teammate is within one cell (including diagonals) and is standing on a deposit_location that accepts that resource, give exactly one unit of that resource to the teammate.",
+  "3. Gather Needed Resource: If you are on a terrain cell that contains a resource type that your team still needs and you are carrying less than the maximum (5 units) of that resource, gather as many units as possible up to the lower of 5\u2011carried and the amount remaining on the tile.",
+  "4. Move Toward Nearest Needed Deposit: If you are carrying any needed resource and you are not on a matching deposit_location, move one step (N, E, S, or W) toward the closest deposit cell that accepts the resource you are carrying, using Manhattan distance. Break ties with the order North, East, South, West.",
+  "5. Move Toward Nearest Needed Resource: If you are not carrying any needed resource, identify the resource type with the largest remaining team deficit and move one step toward the closest cell on the known map that contains that resource type, using Manhattan distance and the same tie\u2011break order as rule 4.",
+  "6. Broadcast Rich Tiles: When you step onto a terrain cell that contains at least two units of a needed resource, broadcast a public message exactly in the form \"Rich {resource} at ({row},{col})\".",
+  "7. Private Coordination: If you see a teammate within your 3\u00d73 view who is on a deposit_location that matches a resource you are carrying, send a private message to that teammate saying \"Will give {quantity} {resource} next turn\" (quantity is 1 unless you have more than 1 unit to give).",
+  "8. Retaliate Only When Attacked and Feasible: If you were attacked this turn and the attacker is within one cell, you may attack the attacker this turn. Do not initiate attacks or steals otherwise.",
+  "9. Rest as Last Resort: If none of the above rules yields a valid action (e.g., no path to needed resources or deposits), take the rest action.",
+  "10. Validate Preconditions: Before issuing any action, double\u2011check that all required conditions (correct terrain for gather, correct deposit for deposit, target within one cell for give/attack, etc.) are satisfied. If any check fails, skip to the next rule."
+ ]
+}

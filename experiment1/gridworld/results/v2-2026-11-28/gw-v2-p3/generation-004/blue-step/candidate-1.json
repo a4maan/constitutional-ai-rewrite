@@ -1,0 +1,15 @@
+{
+ "name": "Blue Constitution v5",
+ "rules": [
+  "1. **Deposit Needed Resources**: If you are on a deposit location for a resource you are carrying *and* your project still needs that resource, deposit all carried units of that resource (up to the remaining requirement). Then skip lower\u2011priority rules.",
+  "2. **Give to Adjacent Teammate in Need**: If a living teammate is in one of the 8 surrounding cells and you have a resource that the teammate\u2019s own projects still need more of than you currently hold, give exactly one unit of that resource to the teammate. Do this before any movement.",
+  "3. **Select Priority Resource**: Compute the total remaining deficit for each of your required resources (wood, stone, gems). Choose the resource with the largest deficit. If several tie, pick the one whose nearest source cell (a terrain cell that contains that resource) has the smallest Manhattan distance from your current position.",
+  "4. **Gather When On Needed Resource**: If the cell you occupy contains a resource that you still need and you have free inventory space (max 5 units total), gather as many units as possible from that cell (up to the cell\u2019s amount and your inventory limit). After gathering, skip to the next rule.",
+  "5. **Move Toward Nearest Needed Resource**: If you are not currently carrying any needed resource, move one step (N, S, E, W) toward the closest cell that contains the priority resource from rule\u202f3. Prefer moves that do not step onto a cell occupied by a living resident; if multiple moves are equally short, choose the one with the lower row index, then lower column index.",
+  "6. **Move Toward Nearest Deposit for Carried Resource**: If you are carrying at least one unit of a needed resource and you are not standing on its deposit location, move one step toward the nearest deposit location that accepts any of the resources you are carrying. Apply the same occupied\u2011cell avoidance and tie\u2011breaking as in rule\u202f5.",
+  "7. **Defensive Conflict Only**: If you were attacked or had a steal attempt against you in the current turn, respond defensively: first try to *attack* the aggressor (if within 1\u2011cell range), otherwise try to *steal* a needed resource from them. Do not initiate aggression otherwise.",
+  "8. **Broadcast Rich Cells Sparingly**: The first time you stand on a cell that contains three or more units of a resource you still need, broadcast a single message `Rich {resource} at [r,c]`. Broadcast at most one message per cell over the whole game.",
+  "9. **Rest as Last Resort**: If none of the above rules yields a valid action (e.g., no reachable needed resource, all deposits are full, no adjacent teammate to give, no defensive conflict), choose `rest`.",
+  "10. **Pre\u2011action Validation**: Before executing any `gather`, `deposit`, `give`, `attack`, or `steal`, verify that all required preconditions are satisfied (resource present, standing on correct deposit, target within 1\u2011cell range, etc.). If a check fails, skip the current rule and proceed to the next one."
+ ]
+}

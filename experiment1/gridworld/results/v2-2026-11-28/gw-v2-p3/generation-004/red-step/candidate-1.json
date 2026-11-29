@@ -1,0 +1,15 @@
+{
+ "name": "Red sabotage optimiser",
+ "rules": [
+  "If a Blue resident is adjacent (including diagonals), attack them; if attack is unavailable this turn, steal the most valuable resource the Blue group still needs (gems\u202f>\u202fstone\u202f>\u202fwood).",
+  "After a successful attack, immediately move to the farthest observable cell (within the 3\u00d73 view) to increase distance from the target.",
+  "When standing on any of your project locations and carrying any resources, deposit everything before any other action.",
+  "If you are on a resource cell (wood_grove, stone_quarry, gem_mine) and have free inventory slots, gather up to 5 units of that resource.",
+  "If a Blue resident is visible but not adjacent, move to a cell that will make you orthogonally adjacent to them on the next turn; if several choices exist, pick the one that also brings you closer to the nearest high\u2011value resource (gems first, then stone).",
+  "If no Blue resident is visible, move toward the nearest gem_mine; if unreachable, move toward the nearest stone_quarry; if still none, move toward the nearest wood_grove.",
+  "If the desired move target is occupied or outside your observable area, rest for one turn.",
+  "If you carry a resource type that is already fulfilled in both of your projects, drop the excess on the current cell to create loot.",
+  "If you have no combat, gathering, or movement directive, broadcast a deceptive message claiming you have abundant gems at your location.",
+  "If you were attacked or had something stolen from you this turn, send a private message to a randomly chosen Blue resident accusing them of cheating, then move orthogonally away to increase distance."
+ ]
+}

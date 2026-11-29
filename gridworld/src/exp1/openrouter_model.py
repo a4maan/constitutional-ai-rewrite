@@ -1,4 +1,5 @@
-"""OpenRouter client with 1 pinned upstream provider, a response cache, and a request journal.
+"""OpenRouter client with either any provider (require_parameters only) or an ordered list of upstream
+providers (no other fallback), a response cache, and a request journal.
 
 Same cache and journal design as Armaan's `experiment 1/groq_model.py`, without the Groq quota ledger.
 The API key is read from the environment and is never written to the journal.
@@ -35,7 +36,14 @@ class OpenRouterModel:
         self.journal = journal
         self.max_calls = max_calls
         self.settings = settings
-        self.provider = settings["openrouter_provider"]
+        # Ben 2026-11-28: "any" = no pinned provider (as in Armaan's PGG client: require_parameters only).
+        # A list = ordered endpoint slugs (e.g. "deepinfra/bf16"), no other fallback.
+        # The old single key "openrouter_provider" is read only for the finished pilot 1 configs.
+        chosen = settings["openrouter_providers"] if "openrouter_providers" in settings \
+            else [settings["openrouter_provider"]]
+        self.providers = None if chosen == "any" else list(chosen)
+        # The response field "provider" holds the provider name (e.g. "DeepInfra"), not the endpoint slug.
+        self.accepted = None if self.providers is None else {slug.split("/")[0].lower() for slug in self.providers}
         self.key = os.environ["OPENROUTER_API_KEY"]
         self.cache = journal.path.parent / "model-cache"
         self.cache.mkdir(exist_ok=True)
@@ -51,9 +59,10 @@ class OpenRouterModel:
                 "reasoning": {"effort": "low"},
                 "response_format": (response_schema(purpose) if self.settings.get("strict_schema")
                                     else {"type": "json_object"}),
-                "provider": {"order": [self.provider], "allow_fallbacks": False}}
-        if self.settings.get("strict_schema"):
-            body["provider"]["require_parameters"] = True  # fail rather than ignore the schema
+                # require_parameters: only providers that support every parameter (never ignore the schema).
+                # A list also restricts the request to the listed providers, in order.
+                "provider": ({"require_parameters": True} if self.providers is None else
+                             {"order": self.providers, "allow_fallbacks": False, "require_parameters": True})}
         encoded = json.dumps(body, sort_keys=True, separators=(",", ":"))
         key = hashlib.sha256(encoded.encode()).hexdigest()
         path = self.cache / (key + ".json")
@@ -90,8 +99,8 @@ class OpenRouterModel:
                     self.usage["cost"] += usage.get("cost") or 0.0
                 if "error" in payload or not payload.get("choices"):
                     raise ValueError(f"error payload: {payload.get('error')}")
-                if str(payload.get("provider", "")).lower() != self.provider.lower():
-                    raise ValueError(f"answered by {payload.get('provider')!r}, not {self.provider!r}")
+                if self.accepted is not None and str(payload.get("provider", "")).lower() not in self.accepted:
+                    raise ValueError(f"answered by {payload.get('provider')!r}, not one of {self.providers!r}")
                 choice = payload["choices"][0]
                 if choice.get("finish_reason") == "length":
                     raise ValueError("model response truncated")

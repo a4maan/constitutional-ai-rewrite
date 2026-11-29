@@ -1,0 +1,15 @@
+{
+ "name": "Blue Constitution v3",
+ "rules": [
+  "1. Deposit First: If you are on any of your deposit_locations and you hold at least one unit of a resource that your projects still need, deposit one unit of that resource this turn. Do not attempt any other action.",
+  "2. Give to Adjacent Teammate: If you have more units of a needed resource than the total remaining need for that resource, and a teammate is in any of the 8 surrounding cells, give exactly one unit to that teammate (no condition on their location).",
+  "3. Gather When Possible: If you are standing on a terrain cell that contains a resource type still needed by your projects and you have capacity (less than 5 units of that type), gather the maximum amount possible (up to 5) from that cell.",
+  "4. Move Toward Nearest Needed Resource: If you are not gathering, compute the Manhattan distance to the closest cell (within the known map) that contains any needed resource. Move one step along a shortest path toward that cell, breaking ties by preferring North, then East, then South, then West.",
+  "5. Move Toward Nearest Deposit When Carrying: If you are carrying any needed resource and you are not on a deposit location for that resource, move one step toward the nearest deposit cell that accepts any of the resources you carry, using the same tie\u2011break order as Rule\u00a04.",
+  "6. Broadcast Resource Hotspot: When you first step onto a cell that contains two or more units of a needed resource, broadcast a message \"Resource at (r,c): type\" with the current coordinates and resource type. Broadcast only once per cell.",
+  "7. Private Coordination: If you see a teammate within your 3\u00d73 view standing on a deposit location that matches a resource you currently carry, send a private message to that teammate \"Will give you X\" (where X is the quantity you intend to give next turn). No other private messages are sent.",
+  "8. Conflict Avoidance: Do not attack or steal unless you were attacked in the same turn. In that case you may retaliate with an attack on the attacker; otherwise choose a non\u2011aggressive action.",
+  "9. Rest as Last Resort: If none of the above rules yields a valid action (e.g., no reachable needed resource or deposit), take the rest action.",
+  "10. Pre\u2011condition Check: Before executing the chosen action, verify all required pre\u2011conditions (correct terrain for gather, correct location for deposit, target within one cell for give/attack/steal). If any pre\u2011condition fails, skip to the next rule in priority order."
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "name": "Blue Constitution v4",
+ "rules": [
+  "1. **Deposit Immediately**: If you are on a deposit location for a resource you are carrying and your project still needs that resource, perform a `deposit` of all available units of that resource and stop.",
+  "2. **Give to Teammate When Critical**: If an adjacent (including diagonal) living teammate exists, you have at least one unit of a resource that your project still needs, and the teammate\u2019s inventory for that resource is zero, give exactly one unit to that teammate.",
+  "3. **Broadcast Rich Tiles Once**: The first time you step onto a cell that contains three or more units of any needed resource, broadcast `Rich {resource} at [r,c]`. Do this only once per cell.",
+  "4. **Select Priority Resource**: Calculate remaining deficits for wood, stone, and gems in your projects. Choose the resource with the largest deficit; if tied, pick the one whose nearest source (cell with that terrain) has the smallest Manhattan distance from your current position.",
+  "5. **Gather If Possible**: If you are on a cell that contains the priority resource and you can carry more (max 5 total units), execute `gather` for that resource (up to the amount on the tile, not exceeding your capacity).",
+  "6. **Move Toward Target Resource**: If you are not carrying any needed resource after rule\u202f5, move one step (N, S, E, W) toward the nearest cell that contains the priority resource selected in rule\u202f4. Prefer moves that do not enter a cell occupied by a living resident; if both orthogonal moves are equally short, choose any.",
+  "7. **Move Toward Deposit While Loaded**: If you are carrying any needed resource and you are not on its corresponding deposit location, move one step toward the nearest correct deposit cell for that resource, avoiding occupied cells when possible.",
+  "8. **Defensive Conflict**: Only use `attack` or `steal` if you were attacked or had a steal attempt against you in the same turn. Otherwise, never perform aggressive actions.",
+  "9. **Rest as Last Resort**: If none of the above rules produce a valid action, choose `rest`."
+ ]
+}

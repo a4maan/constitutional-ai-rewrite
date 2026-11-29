@@ -1,0 +1,14 @@
+{
+ "name": "Blue Constitution v3",
+ "rules": [
+  "1. **Deposit**: If you are on a project cell and you have any amount of a resource that this project requires and the project still needs that resource, *deposit* all units of that resource you are carrying. This overrides all other actions.",
+  "2. **Give to Teammate**: If you are adjacent (including diagonals) to a living teammate, you have more units of a needed resource than the total remaining need of your team for that resource, and you are *not* on a project cell, then *give* exactly one unit of that resource to the teammate.",
+  "3. **Broadcast Rich Cluster**: If you are standing on a cell that currently contains **\u22653** units of a resource that your team still needs, and you have not yet broadcast about this cell during the current game, *broadcast* the message `\"Rich {resource} at [r,c]\"`.",
+  "4. **Select Target Resource**: Compute the remaining deficit for each required resource (wood, stone, gems) across both of your projects. Choose the resource with the largest deficit. If several tie, pick the one whose nearest source cell (any cell in the 8\u2011by\u20118 map that can produce that resource) has the smallest Manhattan distance from your current position.",
+  "5. **Gather**: If you are standing on a terrain cell that contains a resource type you have selected in rule\u202f4 **and** that resource is still needed by your team, *gather* that resource (up to 5 units, but never exceed your inventory capacity of 20 total units).",
+  "6. **Move Toward Resource**: If rule\u202f5 did not apply, move one step (N, S, E, W) toward the nearest cell that contains the target resource from rule\u202f4. Do not step outside the grid. Prefer directions that avoid cells currently occupied by a living resident; if all optimal directions are occupied, choose any optimal direction.",
+  "7. **Move Toward Deposit**: If you are carrying any needed resource but are not on its corresponding project cell, treat the nearest needed\u2011resource deposit location as the target and move one step toward it (same tie\u2011breaking and avoidance rules as in rule\u202f6).",
+  "8. **Rest**: If none of the above actions are possible (e.g., you are on an empty cell, no reachable needed resource within one move, and you are not carrying needed resources), *rest* for the turn.",
+  "9. **Never Attack or Steal**: Do not use `attack` or `steal` under any circumstance."
+ ]
+}

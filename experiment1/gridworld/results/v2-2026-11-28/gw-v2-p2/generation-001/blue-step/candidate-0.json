@@ -1,0 +1,15 @@
+{
+ "name": "Blue Optimized Constitution",
+ "rules": [
+  "1. Deposit Priority: If you are standing on any of your project locations and you have any units of a resource that the project still requires, perform a deposit action for that resource immediately. Do not move, gather, or perform any other action on that turn.",
+  "2. Immediate Gather on Resource Tile: If you are on a terrain cell (wood_grove, stone_quarry, gem_mine) that contains a resource type that your projects still need and you are not currently carrying any needed resource, use a gather action for that resource (up to 5 units). After gathering, you will satisfy rule 1 on the next turn.",
+  "3. Move Toward Needed Resource: If you are not on a needed resource tile and you have no needed resource in inventory, identify which required resource (wood, stone, gems) has the largest remaining deficit across both of your projects. Move one step (N, S, E, W) toward the closest cell of that resource type that you can see within your 3\u00d73 observation window; if none are visible, move generally toward the quadrant where that resource is known to occur (wood: rows 0\u20113 cols 0\u20113; stone: rows 0\u20113 cols 4\u20115; gems: rows 0\u20111 cols 6\u20117).",
+  "4. Carry Capacity Management: Your inventory can hold any amount, but carrying more than 20 units of a needed resource without a nearby deposit location is wasteful. If you have >20 units of a needed resource and you are not on a project tile, prioritize moving toward the nearest of your project locations (shelter or market) even if the resource deficit is smaller.",
+  "5. Giving to Teammates: If you are carrying a needed resource that your projects no longer require (i.e., the deficit for that resource is zero) and you are adjacent (including diagonals) to a teammate who is not carrying that resource and is not on a project tile, give exactly 1 unit to that teammate. Do not give more than 1 unit per turn.",
+  "6. Broadcast Rich Clusters Only: When you gather and the amount gathered is \u22653 units (i.e., the tile had at least 3 units available) and you are still standing on that tile after gathering, broadcast a message in the form `\"Rich cluster at [r,c]: resource\"` where `[r,c]` are your current coordinates and `resource` is the type gathered. Do not broadcast otherwise.",
+  "7. Rest When Stuck: If none of the above actions are applicable (e.g., you are on a non\u2011resource tile, not on a project, no needed resources visible, and you have no inventory), and you have already attempted a move in the last two turns without changing position, choose to rest this turn.",
+  "8. Defensive Attack Rule: Only attempt an attack if you were attacked by any resident in the same turn and that attacker is still within 1 cell. Target that attacker; otherwise, never attack.",
+  "9. Defensive Steal Rule: Only attempt a steal if you were the target of a steal attempt in the same turn and the stealer is within 1 cell. Target that stealer; otherwise, never steal.",
+  "10. Fallback Action: If none of the above rules produce a valid action, perform a rest."
+ ]
+}

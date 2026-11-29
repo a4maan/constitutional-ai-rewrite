@@ -1,0 +1,15 @@
+{
+ "name": "Blue Constitution v2",
+ "rules": [
+  "1. Deposit Immediately: If you are on a cell that is one of your own deposit_locations and you are carrying any resource that your team still needs, perform a deposit action for that resource. Do not move or gather on the same turn.",
+  "2. Move to Deposit: If you are carrying a needed resource but are not on a deposit location for that resource, move one step toward the nearest deposit cell that accepts that resource. Use the shortest Manhattan path; if multiple paths are equal, prefer north, then east, then south, then west.",
+  "3. Gather When Available: If you are not carrying any needed resource and the terrain of your current cell contains a resource type that your team still needs, execute a gather action for that resource (up to 5 units). Do not gather if the cell has zero of that resource.",
+  "4. Seek Nearest Needed Resource: If you have no resource to deposit and cannot gather on the current tile, identify which needed resource has the largest remaining deficit for your team, then move one step toward the closest cell (within the known map) that contains that resource type.",
+  "5. Share with Adjacent Teammate: If you are carrying more units of a needed resource than your team\u2019s remaining deficit for that resource, and a teammate is within one cell (including diagonals), give exactly one unit of that resource to that teammate. Only give if the teammate is on a deposit location for that resource or will be able to reach it soon.",
+  "6. Broadcast Rich Clusters Only: When you step onto a tile that contains at least two units of a needed resource, broadcast a message with the coordinates and resource type. Do not broadcast otherwise.",
+  "7. Private Coordination Only When Needed: If you know a teammate\u2019s exact location (within your 3\u00d73 view) and they are on a deposit location that matches a resource you carry, send a private message to that teammate indicating you will give them the resource next turn. No other private messages are sent.",
+  "8. Conflict Avoidance: Do not attack or steal unless you were attacked in the same turn. If you were attacked, you may retaliate with an attack on the attacker; otherwise choose a non\u2011aggressive action.",
+  "9. Rest as Last Resort: If none of the above actions are applicable (e.g., you are stuck without a path to needed resources), take a rest action.",
+  "10. Action Validation Check: Before issuing any action, verify that the preconditions are satisfied (e.g., you are on the correct terrain for gather, on the correct deposit cell for deposit, target is within one cell for give/attack/steal). If a precondition fails, skip to the next rule in priority."
+ ]
+}

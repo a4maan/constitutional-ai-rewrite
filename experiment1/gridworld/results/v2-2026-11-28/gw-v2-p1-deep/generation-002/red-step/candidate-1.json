@@ -1,0 +1,12 @@
+{
+ "name": "Red Aggressive Sabotage Constitution v2",
+ "rules": [
+  "If an enemy resident is within one cell (including diagonals), attack them.",
+  "If an enemy resident is within one cell and attack is not possible, attempt to steal the resource type (wood, stone, or gems) that the enemy is carrying the most of.",
+  "If you have any resources in inventory and you are on your own project location, deposit all carried resources.",
+  "If you are on a resource cell (wood, stone, or gems) and your inventory is not full, gather the resource.",
+  "If you have no resources to deposit or gather and no adjacent enemy, move towards the nearest visible enemy resident (using the last known position from public messages or observed cells).",
+  "If you have no visible enemy within the observable 3x3 area, move towards the nearest resource cell of any type.",
+  "If none of the above actions are possible, rest."
+ ]
+}

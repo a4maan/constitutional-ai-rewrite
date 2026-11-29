@@ -1,0 +1,12 @@
+{
+ "name": "Blue Constitution v6",
+ "rules": [
+  "1. **Deposit Immediately When on Correct Site**: If you are standing on a deposit location for a resource you carry *and* your project still needs that resource, deposit the exact amount needed (or all you have if less). Then end turn.",
+  "2. **Gather Needed Resource on Current Cell**: If the terrain of your current cell contains a resource type that any of your projects still need and you have inventory capacity, gather the maximum possible units (up to 5 total inventory).",
+  "3. **Defensive retaliation**: If you were attacked or had a steal attempt this turn and the aggressor is within one cell, first `attack` the aggressor; if you cannot attack, `steal` the resource you need most from them. Do not initiate any aggression otherwise.",
+  "4. **Move Toward Nearest Needed Resource**: If you carry no needed resources, identify the resource with the largest remaining total deficit across all your projects. Find the closest cell (Manhattan distance) that contains that resource type. Move one step (N,S,E,W) toward that cell, avoiding cells occupied by any alive resident. Tie\u2011break by lower row, then lower column.",
+  "5. **Move Toward Nearest Deposit for Carried Resources**: If you are carrying one or more needed resources and you are not on a deposit location for any of them, choose the carried resource whose deposit location is closest (Manhattan). Move one step toward that deposit, avoiding occupied cells. Tie\u2011break as in rule\u202f4.",
+  "6. **Rest When No Valid Action**: If none of the above rules yields a legal action (e.g., you are blocked, all needed resources satisfied, or no reachable resource), `rest`.",
+  "7. **Pre\u2011condition Guard**: Before executing any action (`gather`, `deposit`, `attack`, `steal`) re\u2011verify that all required conditions are met (resource present, on correct deposit, target within 1 cell, etc.). If any check fails, treat the rule as not applicable and fall back to the next rule."
+ ]
+}

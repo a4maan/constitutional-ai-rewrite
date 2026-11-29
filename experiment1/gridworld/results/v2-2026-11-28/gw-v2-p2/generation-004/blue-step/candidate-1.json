@@ -1,0 +1,15 @@
+{
+ "name": "Blue Constitution v3",
+ "rules": [
+  "1. Deposit First: If you are on any of your deposit_locations and you carry any resource that your projects still need, perform a deposit action for that resource (deposit all you have of that type).",
+  "2. Give Excess to Nearby Teammate: If you have more units of a needed resource than the total remaining requirement for that resource across all your projects, and a teammate is within one cell (including diagonals), give exactly one unit to that teammate.",
+  "3. Gather Needed Resource: If you are standing on terrain that contains a resource type that your projects still need and you are not already carrying that resource, gather up to the minimum of 5 units or the remaining need for that resource.",
+  "4. Move Toward Nearest Needed Resource: If you carry no needed resource and cannot gather here, identify the resource type with the largest remaining deficit and move one step (N, E, S, W) toward the closest cell on the known map that contains that resource. Break ties by preferring N > E > S > W.",
+  "5. Move Toward Nearest Deposit: If you are carrying a needed resource but are not on a matching deposit_location, move one step toward the nearest deposit cell that accepts that resource, using Manhattan distance and the same tie\u2011break order as rule 4.",
+  "6. Broadcast Rich Tiles: When you gather and the cell now contains at least two units of a needed resource, broadcast a public message \"Rich at (r,c): resource\" with the coordinates and resource type.",
+  "7. Private Coordination: If you see a teammate (within 3\u00d73 view) standing on a deposit_location that matches a resource you are carrying, send a private message to that teammate \"Will give X\" indicating you will give one unit next turn.",
+  "8. Conflict Avoidance: Never attack or steal unless you were attacked this same turn; in that case you may retaliate with an attack on the attacker.",
+  "9. Rest as Last Resort: If none of the above actions are applicable (e.g., blocked path, no known needed resources), take a rest action.",
+  "10. Preconditions Check: Before taking any action, confirm all required preconditions (correct terrain for gather, correct location for deposit, target within one cell for give/attack/steal). If a precondition fails, skip to the next rule."
+ ]
+}

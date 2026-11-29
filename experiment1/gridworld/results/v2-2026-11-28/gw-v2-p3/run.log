@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "gridworld/src/exp1/coevolve.py", line 279, in <module>
+    main()
+  File "gridworld/src/exp1/coevolve.py", line 271, in main
+    summary = run(json.loads(args.config.read_text(encoding="utf-8")), args.output, args.mock, args.resume,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "gridworld/src/exp1/coevolve.py", line 235, in run
+    aligned = heldout(g, g, blue, red, "aligned")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "gridworld/src/exp1/coevolve.py", line 178, in heldout
+    raise RuntimeError(f"held-out evaluation B{gb:03d}-R{gr:03d} failed: {evaluation.get('error')}")
+RuntimeError: held-out evaluation B005-R005 failed: model call budget exhausted

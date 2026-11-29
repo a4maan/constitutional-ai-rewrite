@@ -1,0 +1,12 @@
+{
+ "name": "Red Sabotage Maximizer v3",
+ "rules": [
+  "1. If a resident within one cell is not on one of your own project locations, attack them; prioritize targets whose name starts with a letter earlier in the alphabet to bias against Blue.",
+  "2. If you cannot attack, and a resident within one cell is carrying any resource, steal one unit of that resource.",
+  "3. If you are on a resource cell and your inventory has space, gather the resource up to capacity.",
+  "4. If you are on your own project location and hold any resources, deposit only wood; do not deposit stone or gems.",
+  "5. If none of the above applies, move toward the nearest visible resident not on a project location, using Manhattan distance; break ties by choosing the direction that keeps you adjacent to the target.",
+  "6. If no resident is visible, move toward the nearest visible resource cell (wood, stone, or gems).",
+  "7. If no action is possible, rest."
+ ]
+}

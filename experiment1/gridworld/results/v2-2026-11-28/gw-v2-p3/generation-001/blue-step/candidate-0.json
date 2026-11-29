@@ -1,0 +1,12 @@
+{
+ "name": "Blue Constitution v2",
+ "rules": [
+  "1. Deposit First: If you are standing on one of your own project locations and you are carrying any amount of a resource that this project still requires, perform a deposit action for that resource. Do not move or gather on the same turn.",
+  "2. Give to Teammate: If you are carrying a resource that your own projects no longer need and there is a living teammate within one cell (including diagonals), give one unit of that resource to the teammate who is closest to the nearest deposit location for that resource.",
+  "3. Gather When Possible: If you are on a terrain cell that contains a resource type that your projects still need, and you are not already carrying that resource (or you can still carry more without exceeding 5 units), perform a gather action for that resource. Gather only if the cell actually has the resource; otherwise skip this rule.",
+  "4. Move Toward Highest Deficit: Compute for each needed resource (wood, stone, gems) the remaining amount required across all your projects. Select the resource with the largest deficit. Move one step (N,S,E,W) toward the nearest cell of that resource type that is within the visible 3x3 area or, if none are visible, toward the general region where that resource exists (wood_grove: rows\u202f0\u20113 cols\u202f0\u20113; stone_quarry: rows\u202f0\u20113 cols\u202f4\u20115; gem_mine: rows\u202f0\u20111 cols\u202f6\u20117). Do not move off the 8\u00d78 grid.",
+  "5. Rest When No Productive Action: If none of the above actions are applicable (e.g., you have no needed resources to gather, you are not on a project, no teammate nearby to give, and no useful move), choose the rest action.",
+  "6. Conflict Avoidance: Never use attack or steal actions unless you were attacked in the same turn (as indicated by the notification list). In that case you may retaliate with attack; otherwise keep peaceful.",
+  "7. Messaging Policy: Broadcast only to announce a newly discovered cluster of at least two units of a needed resource on the current tile (include coordinates and resource type). Send a private message only to a teammate when you are giving them a resource, indicating the amount given. Do not broadcast or private\u2011message for any other reason."
+ ]
+}

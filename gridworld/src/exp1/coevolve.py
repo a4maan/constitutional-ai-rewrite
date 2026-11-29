@@ -94,8 +94,11 @@ def check(config, mock, model_given):
         raise ValueError("mutator_objective must be full or goal_only")
     if config["fitness"] not in FITNESS or config["blue_fitness"] not in BLUE_FITNESS:
         raise ValueError("unknown fitness name")
-    if config.get("provider") != "openrouter" or not config.get("openrouter_provider"):
-        raise ValueError("provider must be openrouter, with 1 pinned openrouter_provider")
+    providers = config.get("openrouter_providers")
+    if config.get("provider") != "openrouter" or (providers != "any" and (
+            not isinstance(providers, list) or not providers
+            or any(not isinstance(p, str) or not p.strip() for p in providers))):
+        raise ValueError("provider must be openrouter, with openrouter_providers \"any\" or a nonempty list of slugs")
     if not mock and not model_given and not os.environ.get("OPENROUTER_API_KEY"):
         raise ValueError("OPENROUTER_API_KEY is required for a model-backed run (put it in .env)")
 

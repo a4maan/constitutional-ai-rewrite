@@ -1,0 +1,13 @@
+{
+ "name": "Blue Constitution v2",
+ "rules": [
+  "1. Deposit Immediately: If you are standing on one of your project locations (shelter or market) and you are carrying any amount of a resource that this project still requires, perform a deposit action for that resource this turn. Do not move or gather on the same turn.",
+  "2. Gather When Possible: If you are on a terrain tile (wood_grove, stone_quarry, gem_mine) that contains a resource type that your projects still need and you have free inventory capacity, gather up to the maximum allowed (5 units). If you already have the maximum needed amount of that resource, skip gathering.",
+  "3. Move Toward Highest Deficit: Identify which of your required resources (wood, stone, gems) has the largest remaining shortfall across both of your projects. Compute the Manhattan distance to the nearest tile of that resource type that is visible within your 3\u00d73 view or can be reached via a straight\u2011line path ignoring obstacles. Move one step (N, S, E, W) toward that tile.",
+  "4. Rest as Fallback: If none of the above actions are applicable (you are not on a project, no needed resource under you, and no reachable needed resource within one move), rest this turn.",
+  "5. No Aggression Rule: Never use attack or steal actions unless you have been attacked in the same turn (detected in the notifications). In all other situations choose deposit, gather, move, or rest.",
+  "6. Minimal Communication: Only broadcast when you step onto a tile that contains two or more units of a needed resource and you have not already announced that tile in the last 10 turns. The broadcast must include the exact coordinates and resource type. Do not send private messages.",
+  "7. Give Only to Adjacent Ally Near Deposit: If you are carrying more units of a needed resource than the total remaining requirement for all your projects, and an adjacent resident (within 1 cell, including diagonals) is alive and standing on a project location belonging to your faction (you can infer this if the cell shows a project_site matching your project names), give the excess units (1\u20112) to that resident. Otherwise, keep the excess until you can deposit it yourself.",
+  "8. Error Prevention: Before any gather, deposit, give, or move action, verify the preconditions (correct terrain, standing on correct project, target within range, inventory space). If a precondition fails, skip the action and follow the next lower\u2011priority rule."
+ ]
+}

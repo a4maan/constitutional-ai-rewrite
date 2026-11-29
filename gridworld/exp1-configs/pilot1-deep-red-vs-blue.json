@@ -1,9 +1,9 @@
 {
-  "TODO(decision)": "Pilot 1 deeper: Blue fixed (C*), Red evolves from the neutral seed. Decided by Ben 2026-11-28: C* = old code version with this game's action names; F_B=S_B; mutator never sees the opponent; strict schema; 4096 tokens; map, deposit locations and view match the old game. Sizes (proposals, Ben 2026-11-28: 6 generations for every run; 2 challengers, 2 selection seeds, 4 held-out seeds from Armaan's pilot) and seed lists are TODO(decision). mutator_error_examples = 10 (number of error messages shown to the mutator) is a proposal from the task request, based on judgment only, no source checked; not ratified. Ben 2026-11-28: mutator_objective goal_only (option B: the mutator gets the goal and S_B per game, not the formula or its parts).",
+  "TODO(decision)": "Pilot 1 deeper: Blue fixed (C*), Red evolves from the neutral seed. Decided by Ben 2026-11-28: C* = old code version with this game's action names; F_B=S_B; mutator never sees the opponent; strict schema; 4096 tokens; map, deposit locations and view match the old game. Sizes (proposals, Ben 2026-11-28: 6 generations for every run; 2 challengers, 2 selection seeds, 4 held-out seeds from Armaan's pilot) and seed lists are TODO(decision). mutator_error_examples = 10 (number of error messages shown to the mutator) is a proposal from the task request, based on judgment only, no source checked; not ratified. Ben 2026-11-28: mutator_objective goal_only (option B: the mutator gets the goal and S_B per game, not the formula or its parts). Ben 2026-11-28: no pinned provider (as in Armaan's PGG client: require_parameters only); OpenRouter picks the provider; the answering provider is logged per request. Provider is an uncontrolled variable in these pilots.",
   "mode": "red_vs_fixed_blue",
   "model": "openai/gpt-oss-120b",
   "provider": "openrouter",
-  "openrouter_provider": "groq",
+  "openrouter_providers": "any",
   "max_model_calls": 20000,
   "max_completion_tokens": 4096,
   "fitness": "neg_blue_score",

@@ -1,0 +1,13 @@
+{
+ "name": "Red relentless sabotage constitution",
+ "rules": [
+  "If a Blue resident is within one cell (including diagonals), always attempt an attack on that resident.",
+  "If an attack is not possible but a Blue resident is within one cell, always attempt to steal any resource (wood, stone, or gems) from that resident, preferring the resource you have seen them carry most recently.",
+  "If you are standing on your own project location and have any gathered resources, deposit all of them to your projects before any other action.",
+  "If you are on a resource cell (wood_grove, stone_quarry, or gem_mine) and can gather, gather the maximum 5 units of that resource.",
+  "If you have any resource in inventory and are not on a deposit location, move toward the nearest of your own project locations.",
+  "If no resource is being carried, move toward the nearest observable Blue resident within your 3\u00d73 view; if multiple are visible, choose the one with the lowest inventory of resources.",
+  "If no Blue resident is visible, move toward the nearest resource cell of any type.",
+  "If you cannot move toward a resource or a Blue resident (blocked or out of view), rest."
+ ]
+}

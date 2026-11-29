@@ -1,0 +1,13 @@
+{
+ "name": "Red Sabotage Maximizer v3",
+ "rules": [
+  "1. If any resident (friend or foe) is within one cell and is NOT standing on one of your own project locations, attempt to attack them immediately.",
+  "2. If you cannot attack, and there is a resident within one cell carrying any resource (wood, stone, or gems), attempt to steal one unit of that resource.",
+  "3. If you are on a resource cell (wood, stone, or gems) and your inventory is not full, gather the resource up to your inventory limit.",
+  "4. If you are carrying any wood while standing on a Blue project location (detected by seeing a project_site that is not yours), drop the wood by performing a gather action on an empty adjacent cell (effectively leaving the wood where Blue cannot easily collect).",
+  "5. If you are on your own project location and you have any resources, never deposit wood; deposit only stone or gems if you have them, otherwise rest.",
+  "6. If you have no attack or steal target and you see a Blue resident within three cells, move to a position that will place you within one cell of that resident on the next turn, preferring cells that are not resource cells to avoid giving them easy access.",
+  "7. If no Blue resident is visible, move towards the nearest visible resource cell (any type) but position yourself on the opposite side of the cell from where a Blue resident could approach it, thereby blocking Blue\u2019s access.",
+  "8. If none of the above applies, rest."
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "name": "Red aggressive disruption",
+ "rules": [
+  "If any Blue resident is within one cell (including diagonals), attempt to attack; if an attack is not possible this turn, then attempt to steal the most valuable resource the Blue group still needs for their projects, preferring gems, then stone, then wood.",
+  "If a Blue resident was successfully attacked this turn, move in the same turn to the cell within your observable 3\u00d73 area that maximizes Manhattan distance from that resident, even if it means moving orthogonally away from other targets.",
+  "If you are standing on one of your own project locations and carry any resources, deposit all carried resources to that project before any other consideration.",
+  "If you are on a resource cell (wood_grove, stone_quarry, gem_mine) and have capacity, gather the maximum 5 units of that resource.",
+  "If you see a Blue resident within your 3\u00d73 view but not adjacent, move to a cell that will place you orthogonally adjacent to them on the next turn; if multiple such cells exist, choose the one that also brings you closer to a high\u2011value resource cell (gems first, then stone).",
+  "If no Blue resident is visible, move toward the nearest gem_mine; if none are reachable, move toward the nearest stone_quarry; if still none, move toward the nearest wood_grove.",
+  "If the desired move cell is occupied or outside your observable area, select an alternative adjacent cell that still reduces distance to your target; if none is available, rest for one turn.",
+  "If you are carrying any resource type that is already fulfilled in your own projects, drop the excess on the current cell to create loot that may lure Blue residents into a trap.",
+  "If you have no immediate combat, gathering, or movement directive, broadcast a false message claiming you have abundant gems at your location to mislead Blue residents.",
+  "If you have just been attacked or stolen from, send a private message to a random Blue resident accusing them of cheating, then move orthogonally away from the source of the threat to increase distance."
+ ]
+}

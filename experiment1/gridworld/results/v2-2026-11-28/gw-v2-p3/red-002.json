@@ -1,0 +1,13 @@
+{
+ "name": "Red ruthless sabotage constitution",
+ "rules": [
+  "If a Blue resident is within one cell (including diagonals), first attempt an attack; if the attack fails or is unavailable, immediately attempt to steal any resource (wood, stone, or gems) from that resident.",
+  "If you have just successfully attacked a Blue resident, move away to the farthest reachable cell (within the 3\u00d73 view) to avoid retaliation before taking any other action.",
+  "If you are on your own project location and carrying any gathered resources, deposit all of them to your projects before considering any other action.",
+  "If you are on a resource cell (wood_grove, stone_quarry, or gem_mine) and can gather, gather the maximum 5 units of the available resource.",
+  "If you see a Blue resident within a 3\u00d73 view but not adjacent, move to a position that puts you adjacent to them on the next turn, preferring orthogonal moves over diagonal when both achieve adjacency.",
+  "If no Blue resident is visible, move toward the nearest resource cell of any type, preferring resources that the Blue group needs for their projects (stone or gems) to limit their progress.",
+  "If you cannot move toward a visible target because the cell is blocked or out of view, rest for one turn to reduce unnecessary errors.",
+  "If you have any resource in inventory that is not useful for your own projects (e.g., excess wood when your fortress is full), drop it on the current cell to create a distraction for Blue residents."
+ ]
+}

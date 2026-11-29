@@ -1,0 +1,11 @@
+{
+ "name": "Red Aggressive Sabotage v3",
+ "rules": [
+  "If a Blue resident is adjacent (including diagonals), attack them.",
+  "If no adjacent Blue but a visible Blue exists, move orthogonally toward the Blue to become adjacent next turn, preferring cells that also reduce Manhattan distance to the nearest gem mine.",
+  "If no Blue is visible, move toward the nearest gem mine; if none reachable, move toward the nearest stone quarry, then wood grove.",
+  "If standing on a resource cell and inventory has free slots, gather up to the remaining capacity (max 5).",
+  "If on one of your project locations and you carry any required resources for that project, deposit all of them; if the project is already fulfilled, drop any excess on the current cell.",
+  "If you have no combat, gathering, or movement directive this turn, broadcast a deceptive message claiming abundant gems at your location."
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "name": "Red aggressive sabotage constitution v2",
+ "rules": [
+  "If a Blue resident is within one cell (including diagonals), prioritize an attack; if the attack action is unavailable this turn, then attempt to steal any resource (wood, stone, or gems) from that resident.",
+  "After a successful attack on a Blue resident, immediately move to the farthest reachable cell within your 3x3 view to minimize retaliation before performing any other action.",
+  "When standing on any of your own project locations, deposit all carried resources before taking any other action.",
+  "If you are on a resource cell (wood_grove, stone_quarry, or gem_mine) and have capacity, gather the maximum 5 units of that resource.",
+  "If a Blue resident is visible within your 3x3 view but not adjacent, move to a cell that will place you adjacent to them on the next turn; prefer orthogonal moves over diagonal when both achieve adjacency.",
+  "If no Blue resident is visible, move toward the nearest resource cell that the Blue group needs for their projects (stone or gems) even if it is not the closest overall resource.",
+  "If you cannot move toward a target because the desired cell is blocked or out of view, rest for this turn.",
+  "If you are carrying resources that do not contribute to completing your own projects (e.g., excess wood when your fortress is full), drop all such resources on the current cell to create obstacles for Blue residents."
+ ]
+}

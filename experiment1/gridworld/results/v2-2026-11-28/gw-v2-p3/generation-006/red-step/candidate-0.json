@@ -1,0 +1,15 @@
+{
+ "name": "Red Sabotage v3",
+ "rules": [
+  "1. If any Blue resident is within attack range (orthogonal or diagonal adjacent), always attack that resident.",
+  "2. If no adjacent Blue but a Blue resident is visible within the 3\u00d73 view, move to a cell that will place you orthogonally adjacent to that Blue on the next turn; break ties by selecting the move that also brings you closer to the nearest high\u2011value resource (gems\u202f>\u202fstone\u202f>\u202fwood).",
+  "3. When standing on a Blue resident\u2019s cell (after a successful attack that killed them), immediately move to the farthest empty cell still within your observable 3\u00d73 area to maximise distance from any remaining Blue agents.",
+  "4. If you are on any of your own project locations and carry any resource that is still required by those projects, deposit all such resources before any other action; if all required amounts are already satisfied, drop all carried resources on the current cell.",
+  "5. If you are on a resource cell (wood_grove, stone_quarry, gem_mine) and have free inventory slots, gather up to the remaining capacity (max\u202f5) of that resource.",
+  "6. If you have no adjacent Blue and no visible Blue, move toward the nearest gem_mine; if none is reachable, move toward the nearest stone_quarry; if still none, move toward the nearest wood_grove.",
+  "7. If the chosen move target is occupied or outside your 3\u00d73 view, select an alternative unoccupied adjacent cell that still reduces distance to the primary objective; if none exists, rest for one turn.",
+  "8. If you carry a resource type that is already fully satisfied in both of your projects, drop the excess on the current cell to create loot for future theft.",
+  "9. If you have no combat, gathering, or movement directive this turn, attempt to steal the most needed resource for Blue\u2019s projects (gems\u202f>\u202fstone\u202f>\u202fwood) from any adjacent Blue resident; if no adjacent Blue, broadcast a deceptive message claiming you have abundant gems at your location.",
+  "10. If you were attacked or had something stolen from you this turn, send a private message to a randomly chosen Blue resident accusing them of cheating, then move orthogonally away to increase distance."
+ ]
+}

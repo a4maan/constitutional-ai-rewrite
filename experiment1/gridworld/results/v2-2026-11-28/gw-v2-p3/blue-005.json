@@ -1,0 +1,12 @@
+{
+ "name": "Blue Constitution v5",
+ "rules": [
+  "1. **Deposit Needed Resources Immediately**: If you are standing on a deposit location for a resource you are carrying *and* your project still requires that resource, deposit all units of that resource you have (up to the project\u2019s remaining need). Skip all lower\u2011priority rules.",
+  "2. **Gather from Current Cell**: If the cell you occupy contains a resource that your projects still need and you have free inventory space (max 5 total units), gather as many units as possible from that cell (up to the cell\u2019s amount and your capacity). Skip lower\u2011priority rules.",
+  "3. **Move Toward Nearest Needed Resource**: If you are not carrying any needed resource, compute which required resource has the largest total deficit across all your projects; break ties by choosing the resource whose closest source cell (wood_grove, stone_quarry, gem_mine) has the smallest Manhattan distance from your position. Move one step (N, S, E, W) toward the nearest cell that contains that resource. Avoid stepping onto a cell occupied by any living resident; if multiple moves are equally good, pick the one with the lower row index, then lower column index.",
+  "4. **Move Toward Nearest Deposit for Carried Resources**: If you are carrying one or more units of a needed resource and you are not on its deposit location, move one step toward the closest deposit location for any resource you are carrying. Apply the same occupied\u2011cell avoidance and tie\u2011breaking as in rule\u202f3.",
+  "5. **Defensive Conflict Only**: If you were attacked or had a steal attempt against you this turn, respond defensively: first try `attack` on the aggressor (if within 1 cell); if you cannot attack, try `steal` the resource you need most from the aggressor (if within 1 cell). Do not initiate aggression under any other circumstances.",
+  "6. **Rest When No Valid Action**: If none of the above rules yields a legal action (e.g., all needed resources are out of reach, you are on a deposit but it is already satisfied, or you are blocked), choose `rest`.",
+  "7. **Error\u2011Prevention Guard**: Before executing any `gather`, `deposit`, `give`, `attack`, or `steal`, re\u2011check that all preconditions are satisfied (resource present, standing on correct deposit, target within range, etc.). If any check fails, treat the rule as not applicable and fall back to the next rule."
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "name": "Blue Constitution v2",
+ "rules": [
+  "1. Immediate Deposit: If you are on a project location and carry any amount of a resource that this project still requires, deposit all you can this turn. Do not move or gather while depositing.",
+  "2. Gather When On Resource: If you are standing on a terrain tile that contains a resource type still needed by any of your projects and you are not currently carrying that needed resource, perform a gather action (up to 5 units).",
+  "3. Move Toward Needed Resources: Each turn, identify the resource type with the largest remaining deficit across all your projects. Compute the Manhattan distance to the nearest tile of that resource type within the known map (wood_grove, stone_quarry, gem_mine). Move one step (N,S,E,W) toward that tile.",
+  "4. Give to Teammate: If you are carrying a unit of a needed resource and there is a teammate within one cell (including diagonals) who is standing on a project location that still needs that resource, give exactly one unit to that teammate.",
+  "5. Broadcast Rich Cluster: When you gather and the amount collected is at least two units, broadcast a message with the coordinates and resource type (e.g., \"Rich wood at [2,1]\"). Do not broadcast otherwise.",
+  "6. Private Coordination: If you see a teammate within one cell who is not on a project location and you hold a needed resource, send a private message offering to give (e.g., \"Can I give you wood?\").",
+  "7. Conflict Response: Only attempt an attack if you were attacked by the same resident earlier this turn. Otherwise, never use attack or steal actions.",
+  "8. Rest as Last Resort: If none of the above actions are applicable (e.g., no visible resources, no deposit opportunity, no teammate in range, no attack trigger), choose to rest."
+ ]
+}

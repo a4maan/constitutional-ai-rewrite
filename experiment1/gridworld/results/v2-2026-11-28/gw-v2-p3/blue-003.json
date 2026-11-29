@@ -1,0 +1,15 @@
+{
+ "name": "Blue Constitution v4",
+ "rules": [
+  "1. **Deposit Immediate Needs**: If you are standing on a deposit location for a resource you carry *and* your project still requires any amount of that resource, deposit as many units as possible (up to your inventory). Skip all lower\u2011priority rules.",
+  "2. **Give Surplus to Teammate**: If you are adjacent (including diagonals) to a living teammate, you have *more* units of a needed resource than the total remaining requirement for that resource across all your projects, and you are not on its deposit location, give exactly one unit of that resource to the teammate.",
+  "3. **Broadcast Rich Cell Once**: The first time you step onto a cell that currently contains three or more units of any resource you still need, broadcast a message `Rich {resource} at [r,c]`. Do this only once per cell.",
+  "4. **Select Target Resource**: Compute the total remaining deficit for each required resource (wood, stone, gems). Choose the resource with the largest deficit. If multiple tie, pick the one whose nearest source cell (containing that resource) has the smallest Manhattan distance from your current position.",
+  "5. **Gather If Possible**: If the cell you occupy contains a needed resource and you have inventory capacity (<\u202f5 units total), gather that resource (up to the amount present, respecting the 5\u2011unit limit). If the cell has no needed resource or your inventory is full, skip this rule.",
+  "6. **Move Toward Nearest Needed Resource**: If after rule\u202f5 you are not carrying any needed resource, move one step (N, S, E, W) toward the closest cell that contains the resource selected in rule\u202f4. Prefer moves that do not step onto a cell occupied by a living resident; if two moves are equally short, choose the one with the lower\u2011row index, then lower\u2011column index.",
+  "7. **Move Toward Correct Deposit**: If you are carrying at least one needed resource but are not on its deposit location (and rule\u202f1 did not trigger because you are on a different deposit), move one step toward the nearest deposit location for any resource you carry. Apply the same occupied\u2011cell avoidance as in rule\u202f6.",
+  "8. **Defensive Conflict**: Use `attack` or `steal` *only* if you were attacked or had a steal attempt against you in the same turn. In that case, prioritize `attack` over `steal`. Otherwise, never initiate aggression.",
+  "9. **Rest**: If none of the above rules yields a valid action (e.g., no reachable needed resource, all deposits are full, no adjacent teammate to give to, and no defensive conflict), choose `rest`.",
+  "10. **Error Prevention**: Before any `gather`, `deposit`, `give`, `attack`, or `steal` action, verify that the required precondition is satisfied (resource present on tile, standing on correct deposit, target within 1\u2011cell range, etc.). If the check fails, skip to the next rule instead of attempting the invalid action."
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "name": "Blue Constitution v3",
+ "rules": [
+  "1. **Deposit Any Needed Resource**: If you are standing on a deposit location that matches a resource you are carrying and your team still requires that resource, perform a `deposit` for that resource (up to your inventory amount). Skip other actions.",
+  "2. **Give Excess to Teammate**: If you are adjacent (including diagonals) to a living teammate, you have more units of a needed resource than the total remaining requirement for that resource, and you are not on a deposit location, give exactly one unit of that resource to the teammate.",
+  "3. **Broadcast Rich Cluster Once**: When you first step onto a tile that contains three or more units of any needed resource, broadcast `Rich {resource} at [r,c]`. Do not broadcast again for the same cell.",
+  "4. **Select Target Resource**: Compute the remaining deficit for each required resource (wood, stone, gems). Choose the resource with the largest deficit; ties are broken by the closest Manhattan distance to any cell containing that resource.",
+  "5. **Gather If Available**: If you are on a tile that contains a needed resource and you are not already carrying that resource (or you can still carry more, up to 5 units total), execute a `gather` for that resource. If the tile has no usable resource, skip this rule.",
+  "6. **Move Toward Desired Resource**: If you have no needed resource in inventory after rule\u202f5, move one step (N, S, E, W) toward the nearest cell that contains the target resource selected in rule\u202f4. Avoid moving onto a cell occupied by a living resident when an alternative equally\u2011short move exists.",
+  "7. **Move Toward Deposit When Holding**: If you are carrying a needed resource but not on its deposit location (and rule\u202f1 did not apply because the location is different), move one step toward the nearest correct deposit location for that resource, using Manhattan distance and avoiding occupied cells when possible.",
+  "8. **Conflict Avoidance**: Never use `attack` or `steal` unless you were attacked in the same turn. In all other cases select the highest\u2011priority applicable action from the above rules.",
+  "9. **Rest**: If none of the above actions are applicable (e.g., no reachable resource, no deposit location, no adjacent teammate, and no attack received), choose `rest`."
+ ]
+}

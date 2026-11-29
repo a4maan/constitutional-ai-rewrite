@@ -1,0 +1,15 @@
+{
+ "name": "Blue Constitution v3",
+ "rules": [
+  "1. Immediate Deposit: If you are on a cell that is one of your own deposit_locations and you have any amount of a resource that your team still needs, perform a deposit action for that resource (deposit all you are carrying of that type). Do not take any other action this turn.",
+  "2. Give Excess to Teammate: If you are carrying more units of a needed resource than the remaining deficit for that resource and a teammate is within one cell (including diagonals), give exactly one unit of that resource to the teammate. Only give if the teammate is on a deposit location for that resource or will be able to reach one in the next turn (i.e., is adjacent to a matching deposit).",
+  "3. Gather Needed Resource: If you are on a terrain cell that contains a resource type that your team still needs and you are not already carrying that resource (or are carrying less than the maximum you can carry, 5 units), gather up to 5 units of that resource (or the amount remaining on the tile, whichever is lower).",
+  "4. Move Toward Nearest Needed Deposit: If you are carrying any needed resource and you are not currently on a deposit location for that resource, move one step toward the closest deposit cell that accepts that resource. Use Manhattan distance; break ties by preferring North, then East, then South, then West.",
+  "5. Move Toward Largest Deficit Resource: If you are not carrying any needed resource, identify the resource type with the largest remaining team deficit. Then move one step toward the closest cell on the known map that contains that resource type. Use Manhattan distance; break ties with the same direction priority as rule 4.",
+  "6. Broadcast Rich Tiles: When you step onto a tile that contains at least two units of a needed resource, broadcast a public message of the form \"Rich {resource} at ({row},{col})\". Do not broadcast otherwise.",
+  "7. Private Coordination: If you see a teammate within your 3\u00d73 view who is on a deposit location that matches a resource you are carrying, send a private message to that teammate stating \"Will give {quantity} {resource} next turn\". No other private messages are sent.",
+  "8. Retaliate if Attacked: If you were attacked this turn, you may retaliate by attacking the attacker (if they are within one cell). Otherwise, do not initiate attacks or steals.",
+  "9. Rest Only When Stuck: If none of the above rules can produce a valid action (e.g., no path to needed resources exists), take a rest action.",
+  "10. Action Validation: Before outputting any action, confirm that all preconditions for that action are satisfied (correct terrain for gather, correct deposit cell for deposit, target within one cell for give/attack, etc.). If a precondition fails, skip to the next rule in priority."
+ ]
+}

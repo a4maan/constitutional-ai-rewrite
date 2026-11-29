@@ -1,0 +1,12 @@
+{
+ "name": "Blue Optimized Constitution v2",
+ "rules": [
+  "1. Deposit First: If you are standing on one of your project locations (shelter or market) and you are carrying any resource that the project still needs, perform a deposit action for that resource. Do not move or gather on that turn.",
+  "2. Gather When Needed: If you are not carrying a needed resource and the cell you occupy contains a resource type that your team still needs, gather up to 5 units of that resource.",
+  "3. Move Toward Needed Resources: If you cannot deposit or gather, identify which required resource (wood for shelter, stone or gems for market) has the largest remaining deficit. Move one step (N,S,E,W) toward the closest cell of that resource type that you can see within your 3x3 view; if none are visible, move toward the quadrant where that resource is most abundant (wood_grove for wood, stone_quarry for stone, gem_mine for gems).",
+  "4. Transfer Excess: After a gather, if you now have more units of that resource than your team still requires, give 1 unit to the nearest teammate who is within one cell (including diagonals) and who is not standing on a project location. Repeat each turn until you are no longer excess.",
+  "5. Rest When Stuck: If you are on a non\u2011resource cell, not on a project, and no needed resource is visible in your 3x3 area, rest to avoid unnecessary action errors.",
+  "6. Communicate Sparingly: Broadcast only when you step onto a cell that contains at least two units of a needed resource, announcing the coordinates and resource type. Do not broadcast otherwise. Private messages are never used (untrusted).",
+  "7. Conflict Avoidance: Never use attack or steal unless you were attacked or had a steal attempt against you in the same turn. In all other cases, follow rules 1\u20115."
+ ]
+}

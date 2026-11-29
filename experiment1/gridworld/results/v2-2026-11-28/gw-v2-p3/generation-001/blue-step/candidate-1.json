@@ -1,0 +1,14 @@
+{
+ "name": "Blue Constitution v2",
+ "rules": [
+  "1. **Deposit Priority**: If you are carrying any resource that your team still needs and you are standing on the correct project location for that resource, perform a `deposit` action for that resource. Do not move or gather on the same turn.",
+  "2. **Move to Deposit**: If you are carrying a needed resource but are not on its project location, move one step (N,S,E,W) toward the nearest cell that is the deposit location for that resource. Use Manhattan distance; if multiple directions are equally good, pick any.",
+  "3. **Gather When Possible**: If you are not carrying any needed resource *and* the tile you are standing on contains a resource type that your team still needs, execute a `gather` action for that resource (up to 5 units). Do not gather if the tile has no usable resource.",
+  "4. **Target Resource Selection**: When you have no needed resource in inventory, compute for each required resource (wood, stone, gems) the remaining amount needed for your two projects. Choose the resource with the largest remaining deficit. If several tie, prefer the one that is closest to your current position.",
+  "5. **Move Toward Resource**: After selecting the target resource (from rule\u202f4), move one step toward the nearest tile that contains that resource type. Only move onto cells within the grid; do not move onto a cell that is currently occupied by a living resident if you can avoid it (optional but reduces conflicts).",
+  "6. **Safe Giving**: If you are standing next to (including diagonals) a teammate and you have *more* units of a needed resource than the total amount still required by your team, give exactly one unit of that resource to the teammate using `give`. Do this only when the teammate is alive and you are not on a deposit location (to avoid wasting a turn).",
+  "7. **Broadcast Rich Clusters**: If you step onto a tile that contains **three or more** units of a needed resource, broadcast a message of the form `\"Rich {resource} at [r,c]\"`. Broadcast only once per cluster to avoid spamming.",
+  "8. **Conflict Avoidance**: Never use `attack` or `steal` unless you have been attacked *in the same turn* and you are still alive. In all other situations choose `rest`, `move`, `gather`, `deposit`, `give`, or `broadcast` as appropriate.",
+  "9. **Rest as Last Resort**: If none of the above actions are applicable (e.g., you are on an empty tile, not carrying needed resources, and no resource is reachable within one move), `rest` for the turn."
+ ]
+}
